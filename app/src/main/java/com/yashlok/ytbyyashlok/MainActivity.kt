@@ -893,7 +893,7 @@ class MainActivity : ComponentActivity() {
                                     .setTitle(getString(R.string.new_update_available))
                                     .setMessage(getString(R.string.update_download_prompt, latestTag))
                                     .setPositiveButton(getString(R.string.download)) { _, _ ->
-                                        ApkUpdateHelper.requestDownload(this@MainActivity, "https://github.com/A-EDev/Flow/releases/latest")
+                                        ApkUpdateHelper.requestDownload(this@MainActivity, "https://github.com/intellivex-ai/YT-by-Yashlok/releases/latest")
                                     }.setNegativeButton(getString(R.string.maybe_later), null)
                                     .show()
                             }

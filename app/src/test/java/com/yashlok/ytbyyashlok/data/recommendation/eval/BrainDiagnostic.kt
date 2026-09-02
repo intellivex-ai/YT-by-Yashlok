@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2025-2026 Flow | A-EDev
  *
- * This file is part of Flow (https://github.com/A-EDev/Flow).
+ * This file is part of Flow (https://github.com/intellivex-ai/YT-by-Yashlok).
  * Test-source-set only — never shipped in the APK.
  */
 

@@ -1377,7 +1377,7 @@ fun SettingsScreen(
                 confirmButton = {
                     Button(onClick = {
                         updateAvailableTag = null
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/A-EDev/Flow/releases/latest"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/intellivex-ai/YT-by-Yashlok/releases/latest"))
                         context.startActivity(intent)
                     }) {
                         Text(stringResource(R.string.download))

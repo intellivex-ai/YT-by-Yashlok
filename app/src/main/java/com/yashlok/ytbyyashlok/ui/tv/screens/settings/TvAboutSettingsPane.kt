@@ -42,8 +42,8 @@ import com.yashlok.ytbyyashlok.ui.tv.components.TvSectionHeader
 import com.yashlok.ytbyyashlok.ui.tv.focus.ProvideTvColumnPivot
 
 private const val FLOW_WEBSITE_URL = "https://flow.aedev.me"
-private const val FLOW_RELEASES_URL = "https://github.com/A-EDev/Flow/releases"
-private const val FLOW_GITHUB_URL = "https://github.com/A-EDev/Flow"
+private const val FLOW_RELEASES_URL = "https://github.com/intellivex-ai/YT-by-Yashlok/releases"
+private const val FLOW_GITHUB_URL = "https://github.com/intellivex-ai/YT-by-Yashlok"
 private const val FLOW_REDDIT_URL = "https://www.reddit.com/r/Flow_Official/"
 private const val FLOW_CREATOR_URL = "https://github.com/A-EDev"
 private const val FLOW_DONATION_URL = "https://patreon.com/A_EDev"

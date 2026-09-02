@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.aedev.flow.benchmark"
+    namespace = "com.yashlok.ytbyyashlok.benchmark"
     compileSdk = 37
 
     compileOptions {

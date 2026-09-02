@@ -12,17 +12,17 @@ plugins {
 }
 
 android {
-    namespace = "io.github.aedev.flow"
+    namespace = "com.yashlok.ytbyyashlok"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.github.aedev.flow"
+        applicationId = "com.yashlok.ytbyyashlok"
         minSdk = 26
         targetSdk = 36
         versionCode = 18
         versionName = "2.2.1"
 
-        testInstrumentationRunner = "io.github.aedev.flow.HiltTestRunner"
+        testInstrumentationRunner = "com.yashlok.ytbyyashlok.HiltTestRunner"
         vectorDrawables {
             useSupportLibrary = true
         }

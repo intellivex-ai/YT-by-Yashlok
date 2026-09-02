@@ -7,5 +7,5 @@ data class SubtitleStyle(
     val textColor: Color = Color.White,
     val backgroundColor: Color = Color.Black.copy(alpha = 0.6f),
     val isBold: Boolean = true,
-    val bottomPadding: Float = 48f
+    val bottomPadding: Float = 48f,
 )

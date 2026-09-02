@@ -43,7 +43,7 @@ internal fun UpcomingVideoOverlay(
     releaseTimeMs: Long?,
     isReminderSet: Boolean,
     onToggleReminder: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var nowMs by remember(releaseTimeMs) { mutableStateOf(System.currentTimeMillis()) }
 
@@ -56,36 +56,41 @@ internal fun UpcomingVideoOverlay(
     }
 
     Surface(
-        modifier = modifier
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-            .widthIn(max = 360.dp),
+        modifier =
+            modifier
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .widthIn(max = 360.dp),
         shape = RoundedCornerShape(20.dp),
         color = Color.Black.copy(alpha = 0.8f),
-        tonalElevation = 0.dp
+        tonalElevation = 0.dp,
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Schedule,
                     contentDescription = null,
                     tint = Color.White.copy(alpha = 0.9f),
-                    modifier = Modifier.size(18.dp)
+                    modifier = Modifier.size(18.dp),
                 )
                 Text(
-                    text = stringResource(
-                        if (releaseTimeMs != null) R.string.upcoming_video_starts_in
-                        else R.string.premiere_soon
-                    ),
+                    text =
+                        stringResource(
+                            if (releaseTimeMs != null) {
+                                R.string.upcoming_video_starts_in
+                            } else {
+                                R.string.premiere_soon
+                            },
+                        ),
                     style = MaterialTheme.typography.labelLarge,
                     color = Color.White.copy(alpha = 0.9f),
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Medium,
                 )
             }
 
@@ -95,7 +100,7 @@ internal fun UpcomingVideoOverlay(
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1
+                    maxLines = 1,
                 )
             }
 
@@ -105,26 +110,30 @@ internal fun UpcomingVideoOverlay(
                 color = Color.White.copy(alpha = 0.75f),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
 
             if (releaseTimeMs != null) {
                 FilledTonalButton(
                     onClick = onToggleReminder,
-                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding
+                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 ) {
                     Icon(
                         imageVector = if (isReminderSet) Icons.Rounded.NotificationsActive else Icons.Rounded.Notifications,
                         contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.IconSize)
+                        modifier = Modifier.size(ButtonDefaults.IconSize),
                     )
                     Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
                     Text(
-                        text = stringResource(
-                            if (isReminderSet) R.string.upcoming_video_reminder_enabled
-                            else R.string.upcoming_video_reminder_action
-                        ),
-                        maxLines = 1
+                        text =
+                            stringResource(
+                                if (isReminderSet) {
+                                    R.string.upcoming_video_reminder_enabled
+                                } else {
+                                    R.string.upcoming_video_reminder_action
+                                },
+                            ),
+                        maxLines = 1,
                     )
                 }
             }

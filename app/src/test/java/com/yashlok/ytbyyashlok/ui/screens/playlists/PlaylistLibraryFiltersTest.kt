@@ -24,13 +24,14 @@ class PlaylistLibraryFiltersTest {
         assertEquals(saved, PlaylistOwnershipFilter.Saved.select(owned, saved))
     }
 
-    private fun playlist(id: String) = PlaylistInfo(
-        id = id,
-        name = id,
-        description = "",
-        videoCount = 0,
-        thumbnailUrl = "",
-        isPrivate = true,
-        createdAt = 0L
-    )
+    private fun playlist(id: String) =
+        PlaylistInfo(
+            id = id,
+            name = id,
+            description = "",
+            videoCount = 0,
+            thumbnailUrl = "",
+            isPrivate = true,
+            createdAt = 0L,
+        )
 }

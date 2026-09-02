@@ -4,15 +4,13 @@ import android.os.Build
 import androidx.media3.common.Player
 
 object VideoSurfacePolicy {
-    fun usesSurfaceView(sdkInt: Int): Boolean =
-        sdkInt >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+    fun usesSurfaceView(sdkInt: Int): Boolean = sdkInt >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 
     fun canRestoreVideoOutput(
         sdkInt: Int,
         isDisplayInteractive: Boolean,
-        isSurfaceValid: Boolean
-    ): Boolean =
-        isDisplayInteractive && (!usesSurfaceView(sdkInt) || isSurfaceValid)
+        isSurfaceValid: Boolean,
+    ): Boolean = isDisplayInteractive && (!usesSurfaceView(sdkInt) || isSurfaceValid)
 
     /**
      * Whether a same-position seek is needed after a destroyed video surface comes back.
@@ -28,7 +26,7 @@ object VideoSurfacePolicy {
     fun shouldResyncOnSurfaceReattach(
         playWhenReady: Boolean,
         isLive: Boolean,
-        playbackState: Int
+        playbackState: Int,
     ): Boolean =
         !playWhenReady && !isLive &&
             (playbackState == Player.STATE_READY || playbackState == Player.STATE_BUFFERING)

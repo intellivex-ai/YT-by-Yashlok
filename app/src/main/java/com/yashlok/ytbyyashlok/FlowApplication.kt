@@ -7,7 +7,6 @@ import android.util.Log
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
-import dagger.hilt.android.HiltAndroidApp
 import com.yashlok.ytbyyashlok.data.local.PlayerPreferences
 import com.yashlok.ytbyyashlok.data.local.SubscriptionRepository
 import com.yashlok.ytbyyashlok.data.repository.NewPipeDownloader
@@ -28,6 +27,7 @@ import com.yashlok.ytbyyashlok.utils.newPipeContentCountry
 import com.yashlok.ytbyyashlok.utils.newPipeLocalization
 import com.yashlok.ytbyyashlok.utils.normalizeYouTubeCountry
 import com.yashlok.ytbyyashlok.utils.potoken.NewPipePoTokenProvider
+import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

@@ -36,16 +36,17 @@ internal fun DlnaDevicePickerDialog(
     videoTitle: String,
     onDeviceSelected: (DlnaDevice) -> Unit,
     onStopCasting: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = stringResource(
-                        if (isCasting) R.string.cast_connected else R.string.dlna_cast_to_device
-                    )
+                    text =
+                        stringResource(
+                            if (isCasting) R.string.cast_connected else R.string.dlna_cast_to_device,
+                        ),
                 )
                 if (isDiscovering) {
                     Spacer(Modifier.width(8.dp))
@@ -58,38 +59,39 @@ internal fun DlnaDevicePickerDialog(
                 if (!isCasting && devices.isEmpty() && !isDiscovering) {
                     Text(
                         text = stringResource(R.string.dlna_no_devices),
-                        style = MaterialTheme.typography.bodySmall
+                        style = MaterialTheme.typography.bodySmall,
                     )
                 } else if (!isCasting && devices.isEmpty()) {
                     Text(
                         text = stringResource(R.string.dlna_searching),
-                        style = MaterialTheme.typography.bodySmall
+                        style = MaterialTheme.typography.bodySmall,
                     )
                 } else if (isCasting) {
                     Text(
                         text = stringResource(R.string.dlna_now_casting, videoTitle),
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 } else {
                     LazyColumn {
                         items(devices, key = { it.usn }) { device ->
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onDeviceSelected(device) }
-                                    .padding(vertical = 12.dp, horizontal = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .clickable { onDeviceSelected(device) }
+                                        .padding(vertical = 12.dp, horizontal = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.PlayArrow,
                                     contentDescription = null,
                                     modifier = Modifier.size(28.dp),
-                                    tint = MaterialTheme.colorScheme.primary
+                                    tint = MaterialTheme.colorScheme.primary,
                                 )
                                 Spacer(Modifier.width(12.dp))
                                 Text(
                                     text = device.friendlyName,
-                                    style = MaterialTheme.typography.bodyMedium
+                                    style = MaterialTheme.typography.bodyMedium,
                                 )
                             }
                             HorizontalDivider()
@@ -107,6 +109,6 @@ internal fun DlnaDevicePickerDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
-        }
+        },
     )
 }

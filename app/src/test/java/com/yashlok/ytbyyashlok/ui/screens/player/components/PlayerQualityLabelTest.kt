@@ -13,7 +13,7 @@ class PlayerQualityLabelTest {
                 effectiveQuality = 0,
                 autoLabel = "Auto",
                 autoWithHeightLabel = "Auto (0p)",
-            )
+            ),
         )
     }
 
@@ -26,7 +26,7 @@ class PlayerQualityLabelTest {
                 effectiveQuality = 1080,
                 autoLabel = "Auto",
                 autoWithHeightLabel = "Auto (1080p)",
-            )
+            ),
         )
     }
 
@@ -39,7 +39,7 @@ class PlayerQualityLabelTest {
                 effectiveQuality = 1080,
                 autoLabel = "Auto",
                 autoWithHeightLabel = "Auto (1080p)",
-            )
+            ),
         )
     }
 }

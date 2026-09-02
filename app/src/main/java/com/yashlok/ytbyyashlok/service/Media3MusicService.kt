@@ -34,7 +34,6 @@ import androidx.media3.session.SessionResult
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
-import dagger.hilt.android.AndroidEntryPoint
 import com.yashlok.ytbyyashlok.MainActivity
 import com.yashlok.ytbyyashlok.R
 import com.yashlok.ytbyyashlok.data.download.DownloadUtil
@@ -50,6 +49,7 @@ import com.yashlok.ytbyyashlok.player.audio.shouldHandleAudioFocus
 import com.yashlok.ytbyyashlok.player.factory.LoadControlFactory
 import com.yashlok.ytbyyashlok.utils.MusicPlayerUtils
 import com.yashlok.ytbyyashlok.utils.NetworkConnectivityObserver
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

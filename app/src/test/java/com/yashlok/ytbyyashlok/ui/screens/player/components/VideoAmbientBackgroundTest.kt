@@ -12,9 +12,18 @@ import kotlin.math.exp
  * so between them they carry the visual behaviour.
  */
 class VideoAmbientBackgroundTest {
-
-    private fun grid(cells: Int, r: Float, g: Float, b: Float) =
-        FloatArray(cells * 3) { i -> when (i % 3) { 0 -> r; 1 -> g; else -> b } }
+    private fun grid(
+        cells: Int,
+        r: Float,
+        g: Float,
+        b: Float,
+    ) = FloatArray(cells * 3) { i ->
+        when (i % 3) {
+            0 -> r
+            1 -> g
+            else -> b
+        }
+    }
 
     // ---- linear light ----
 
@@ -77,7 +86,9 @@ class VideoAmbientBackgroundTest {
         val buf = FloatArray(w * h * 3)
         for (cell in 0 until w * h) {
             val v = if (cell % w < w / 2) 0f else 1f
-            buf[cell * 3] = v; buf[cell * 3 + 1] = v; buf[cell * 3 + 2] = v
+            buf[cell * 3] = v
+            buf[cell * 3 + 1] = v
+            buf[cell * 3 + 2] = v
         }
 
         boxBlurLinear(buf, FloatArray(buf.size), w, h, 2, 3)

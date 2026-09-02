@@ -17,14 +17,13 @@ import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.stringResource
 import com.yashlok.ytbyyashlok.R
 import com.yashlok.ytbyyashlok.data.model.LiveChatMessage
 import kotlinx.coroutines.launch
-
 
 // Draggable live-chat bottom sheet (portrait)
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,7 +35,7 @@ fun FlowLiveChatBottomSheet(
     expandedHeight: Dp? = null,
     collapsedHeight: Dp = 0.dp,
     onSheetProgressChange: (Float) -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val configuration = LocalConfiguration.current
     val density = LocalDensity.current
@@ -49,11 +48,12 @@ fun FlowLiveChatBottomSheet(
     val dismissThresholdPx = collapsedHeightPx + sheetProgressRangePx * 0.55f
     val sheetHeightPx = remember { Animatable(0f) }
     var isAnimatingOut by remember { mutableStateOf(false) }
-    val sheetProgress = if (expandedHeightPx > 0f) {
-        ((sheetHeightPx.value - collapsedHeightPx) / sheetProgressRangePx).coerceIn(0f, 1f)
-    } else {
-        0f
-    }
+    val sheetProgress =
+        if (expandedHeightPx > 0f) {
+            ((sheetHeightPx.value - collapsedHeightPx) / sheetProgressRangePx).coerceIn(0f, 1f)
+        } else {
+            0f
+        }
     SideEffect {
         onSheetProgressChange(sheetProgress)
     }
@@ -62,7 +62,7 @@ fun FlowLiveChatBottomSheet(
         coroutineScope.launch {
             sheetHeightPx.animateTo(
                 expandedHeightPx,
-                spring(Spring.DampingRatioNoBouncy, Spring.StiffnessLow)
+                spring(Spring.DampingRatioNoBouncy, Spring.StiffnessLow),
             )
         }
     }
@@ -82,68 +82,72 @@ fun FlowLiveChatBottomSheet(
         if (sheetHeightPx.value == 0f || sheetHeightPx.value < collapsedHeightPx) sheetHeightPx.snapTo(collapsedHeightPx)
         sheetHeightPx.animateTo(
             expandedHeightPx,
-            spring(Spring.DampingRatioNoBouncy, Spring.StiffnessLow)
+            spring(Spring.DampingRatioNoBouncy, Spring.StiffnessLow),
         )
     }
 
     BackHandler(onBack = ::animateToDismiss)
 
-    val headerDragModifier = Modifier.pointerInput(expandedHeightPx, collapsedHeightPx, dismissThresholdPx, isAnimatingOut) {
-        val velocityTracker = VelocityTracker()
-        detectVerticalDragGestures(
-            onVerticalDrag = { change, dragAmount ->
-                if (isAnimatingOut) return@detectVerticalDragGestures
-                velocityTracker.addPointerInputChange(change)
-                coroutineScope.launch {
-                    val nextValue = (sheetHeightPx.value - dragAmount).coerceIn(collapsedHeightPx, expandedHeightPx)
-                    sheetHeightPx.snapTo(nextValue)
-                }
-            },
-            onDragCancel = {
-                velocityTracker.resetTracking()
-                if (!isAnimatingOut) animateToExpanded()
-            },
-            onDragEnd = {
-                val velocityY = velocityTracker.calculateVelocity().y
-                velocityTracker.resetTracking()
-                when {
-                    velocityY > 1200f || sheetHeightPx.value < dismissThresholdPx -> animateToDismiss()
-                    else -> animateToExpanded()
-                }
-            }
-        )
-    }
+    val headerDragModifier =
+        Modifier.pointerInput(expandedHeightPx, collapsedHeightPx, dismissThresholdPx, isAnimatingOut) {
+            val velocityTracker = VelocityTracker()
+            detectVerticalDragGestures(
+                onVerticalDrag = { change, dragAmount ->
+                    if (isAnimatingOut) return@detectVerticalDragGestures
+                    velocityTracker.addPointerInputChange(change)
+                    coroutineScope.launch {
+                        val nextValue = (sheetHeightPx.value - dragAmount).coerceIn(collapsedHeightPx, expandedHeightPx)
+                        sheetHeightPx.snapTo(nextValue)
+                    }
+                },
+                onDragCancel = {
+                    velocityTracker.resetTracking()
+                    if (!isAnimatingOut) animateToExpanded()
+                },
+                onDragEnd = {
+                    val velocityY = velocityTracker.calculateVelocity().y
+                    velocityTracker.resetTracking()
+                    when {
+                        velocityY > 1200f || sheetHeightPx.value < dismissThresholdPx -> animateToDismiss()
+                        else -> animateToExpanded()
+                    }
+                },
+            )
+        }
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(with(density) { sheetHeightPx.value.toDp() }),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(with(density) { sheetHeightPx.value.toDp() }),
             color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 0.dp
+            tonalElevation = 0.dp,
         ) {
             Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp)
-                        .then(headerDragModifier),
-                    contentAlignment = Alignment.Center
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp)
+                            .then(headerDragModifier),
+                    contentAlignment = Alignment.Center,
                 ) {
                     BottomSheetDefaults.DragHandle()
                 }
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(headerDragModifier)
-                        .padding(horizontal = 16.dp)
-                        .padding(bottom = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .then(headerDragModifier)
+                            .padding(horizontal = 16.dp)
+                            .padding(bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(R.string.live_chat),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(Modifier.weight(1f))
                     IconButton(onClick = ::animateToDismiss, modifier = Modifier.size(40.dp)) {
@@ -156,7 +160,7 @@ fun FlowLiveChatBottomSheet(
                     messages = messages,
                     isLoading = isLoading,
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    contentPadding = PaddingValues(vertical = 8.dp)
+                    contentPadding = PaddingValues(vertical = 8.dp),
                 )
             }
         }

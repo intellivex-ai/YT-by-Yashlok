@@ -26,27 +26,27 @@ internal fun PlaylistManagementDialogHost(
     onDismissMusicRename: () -> Unit,
     onConfirmMusicRename: (PlaylistInfo, String) -> Unit,
     onDismissMusicDelete: () -> Unit,
-    onConfirmMusicDelete: (PlaylistInfo) -> Unit
+    onConfirmMusicDelete: (PlaylistInfo) -> Unit,
 ) {
     videoToDelete?.let { playlist ->
         DeletePlaylistDialog(
             playlist = playlist,
             onDismiss = onDismissVideoDelete,
-            onConfirm = { onConfirmVideoDelete(playlist) }
+            onConfirm = { onConfirmVideoDelete(playlist) },
         )
     }
     musicToRename?.let { playlist ->
         RenamePlaylistDialog(
             playlist = playlist,
             onDismiss = onDismissMusicRename,
-            onConfirm = { onConfirmMusicRename(playlist, it) }
+            onConfirm = { onConfirmMusicRename(playlist, it) },
         )
     }
     musicToDelete?.let { playlist ->
         DeletePlaylistDialog(
             playlist = playlist,
             onDismiss = onDismissMusicDelete,
-            onConfirm = { onConfirmMusicDelete(playlist) }
+            onConfirm = { onConfirmMusicDelete(playlist) },
         )
     }
 }
@@ -55,7 +55,7 @@ internal fun PlaylistManagementDialogHost(
 private fun RenamePlaylistDialog(
     playlist: PlaylistInfo,
     onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit
+    onConfirm: (String) -> Unit,
 ) {
     var name by remember(playlist.id) { mutableStateOf(playlist.name) }
 
@@ -68,13 +68,13 @@ private fun RenamePlaylistDialog(
                 onValueChange = { name = it },
                 label = { Text(stringResource(R.string.playlist_name)) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         },
         confirmButton = {
             Button(
                 onClick = { onConfirm(name) },
-                enabled = name.isNotBlank()
+                enabled = name.isNotBlank(),
             ) {
                 Text(stringResource(R.string.action_rename))
             }
@@ -83,7 +83,7 @@ private fun RenamePlaylistDialog(
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
-        }
+        },
     )
 }
 
@@ -91,7 +91,7 @@ private fun RenamePlaylistDialog(
 private fun DeletePlaylistDialog(
     playlist: PlaylistInfo,
     onDismiss: () -> Unit,
-    onConfirm: () -> Unit
+    onConfirm: () -> Unit,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -101,7 +101,7 @@ private fun DeletePlaylistDialog(
             TextButton(onClick = onConfirm) {
                 Text(
                     text = stringResource(R.string.action_delete),
-                    color = MaterialTheme.colorScheme.error
+                    color = MaterialTheme.colorScheme.error,
                 )
             }
         },
@@ -109,6 +109,6 @@ private fun DeletePlaylistDialog(
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
-        }
+        },
     )
 }

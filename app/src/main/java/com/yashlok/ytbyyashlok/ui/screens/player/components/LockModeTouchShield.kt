@@ -13,26 +13,26 @@ import com.yashlok.ytbyyashlok.R
 fun LockModeTouchShield(
     onRevealUnlock: () -> Unit,
     onUnlock: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val unlockLabel = stringResource(R.string.player_unlock_controls)
 
     Box(
-        modifier = modifier
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent()
-                        onRevealUnlock()
-                        event.changes.forEach { it.consume() }
+        modifier =
+            modifier
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent()
+                            onRevealUnlock()
+                            event.changes.forEach { it.consume() }
+                        }
                     }
-                }
-            }
-            .semantics {
-                onClick(label = unlockLabel) {
-                    onUnlock()
-                    true
-                }
-            }
+                }.semantics {
+                    onClick(label = unlockLabel) {
+                        onUnlock()
+                        true
+                    }
+                },
     )
 }

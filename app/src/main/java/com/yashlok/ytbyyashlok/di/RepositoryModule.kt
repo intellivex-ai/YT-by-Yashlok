@@ -1,14 +1,14 @@
 package com.yashlok.ytbyyashlok.di
 
 import android.content.Context
+import com.yashlok.ytbyyashlok.data.local.PlayerPreferences
+import com.yashlok.ytbyyashlok.data.repository.YouTubeRepository
+import com.yashlok.ytbyyashlok.data.shorts.ChannelReelIndex
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import com.yashlok.ytbyyashlok.data.local.PlayerPreferences
-import com.yashlok.ytbyyashlok.data.repository.YouTubeRepository
-import com.yashlok.ytbyyashlok.data.shorts.ChannelReelIndex
 import javax.inject.Singleton
 
 @Module

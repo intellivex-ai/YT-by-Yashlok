@@ -1,7 +1,7 @@
 package com.yashlok.ytbyyashlok.ui.components
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
@@ -25,53 +25,57 @@ import com.yashlok.ytbyyashlok.R
 fun SubtitleCustomizer(
     currentStyle: SubtitleStyle,
     onStyleChange: (SubtitleStyle) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    val textColors = remember {
-        listOf(
-            Color.White,
-            Color(0xFFFFF59D),
-            Color(0xFF80DEEA),
-            Color(0xFFA5D6A7),
-            Color(0xFFFFCC80),
-            Color(0xFFF8BBD0)
-        )
-    }
-    val backgroundColors = remember {
-        listOf(
-            Color.Black,
-            Color(0xFF1F2937),
-            Color(0xFF263238),
-            Color(0xFF4E342E),
-            Color(0xFF102A43),
-            Color(0xFF37474F)
-        )
-    }
+    val textColors =
+        remember {
+            listOf(
+                Color.White,
+                Color(0xFFFFF59D),
+                Color(0xFF80DEEA),
+                Color(0xFFA5D6A7),
+                Color(0xFFFFCC80),
+                Color(0xFFF8BBD0),
+            )
+        }
+    val backgroundColors =
+        remember {
+            listOf(
+                Color.Black,
+                Color(0xFF1F2937),
+                Color(0xFF263238),
+                Color(0xFF4E342E),
+                Color(0xFF102A43),
+                Color(0xFF37474F),
+            )
+        }
 
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         Text(
             text = stringResource(R.string.subtitle_customization_title),
             style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.primary,
         )
 
         // Preview Section
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(150.dp)
-                .background(Color.DarkGray.copy(alpha = 0.3f), RoundedCornerShape(12.dp)),
-            contentAlignment = Alignment.BottomCenter
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(150.dp)
+                    .background(Color.DarkGray.copy(alpha = 0.3f), RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Surface(
                 color = currentStyle.backgroundColor,
                 shape = RoundedCornerShape(8.dp),
-                modifier = Modifier.offset(y = -(currentStyle.bottomPadding * 0.35f).dp)
+                modifier = Modifier.offset(y = -(currentStyle.bottomPadding * 0.35f).dp),
             ) {
                 Text(
                     text = stringResource(R.string.subtitle_preview_text),
@@ -79,7 +83,7 @@ fun SubtitleCustomizer(
                     fontSize = currentStyle.fontSize.sp,
                     fontWeight = if (currentStyle.isBold) FontWeight.Bold else FontWeight.Normal,
                     lineHeight = (currentStyle.fontSize * 1.25f).sp,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
         }
@@ -88,13 +92,13 @@ fun SubtitleCustomizer(
         Column {
             Text(
                 stringResource(R.string.subtitle_font_size_template, currentStyle.fontSize.toInt()),
-                style = MaterialTheme.typography.labelLarge
+                style = MaterialTheme.typography.labelLarge,
             )
             Slider(
                 value = currentStyle.fontSize,
                 onValueChange = { onStyleChange(currentStyle.copy(fontSize = it)) },
                 valueRange = 12f..32f,
-                steps = 10
+                steps = 10,
             )
         }
 
@@ -102,13 +106,13 @@ fun SubtitleCustomizer(
         Column {
             Text(
                 stringResource(R.string.subtitle_position_template, currentStyle.bottomPadding.toInt()),
-                style = MaterialTheme.typography.labelLarge
+                style = MaterialTheme.typography.labelLarge,
             )
             Slider(
                 value = currentStyle.bottomPadding,
                 onValueChange = { onStyleChange(currentStyle.copy(bottomPadding = it)) },
                 valueRange = 24f..180f,
-                steps = 11
+                steps = 11,
             )
         }
 
@@ -119,7 +123,7 @@ fun SubtitleCustomizer(
                 ColorSwatch(
                     color = color,
                     selected = sameRgb(currentStyle.textColor, color),
-                    onClick = { onStyleChange(currentStyle.copy(textColor = color)) }
+                    onClick = { onStyleChange(currentStyle.copy(textColor = color)) },
                 )
             }
         }
@@ -127,7 +131,7 @@ fun SubtitleCustomizer(
         // Background Color
         Text(
             stringResource(R.string.subtitle_background_color),
-            style = MaterialTheme.typography.labelLarge
+            style = MaterialTheme.typography.labelLarge,
         )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(backgroundColors) { color ->
@@ -137,10 +141,10 @@ fun SubtitleCustomizer(
                     onClick = {
                         onStyleChange(
                             currentStyle.copy(
-                                backgroundColor = color.copy(alpha = currentStyle.backgroundColor.alpha)
-                            )
+                                backgroundColor = color.copy(alpha = currentStyle.backgroundColor.alpha),
+                            ),
                         )
-                    }
+                    },
                 )
             }
         }
@@ -150,14 +154,14 @@ fun SubtitleCustomizer(
             Text(
                 stringResource(
                     R.string.subtitle_background_opacity_template,
-                    (currentStyle.backgroundColor.alpha * 100).toInt()
+                    (currentStyle.backgroundColor.alpha * 100).toInt(),
                 ),
-                style = MaterialTheme.typography.labelLarge
+                style = MaterialTheme.typography.labelLarge,
             )
             Slider(
                 value = currentStyle.backgroundColor.alpha,
                 onValueChange = { onStyleChange(currentStyle.copy(backgroundColor = currentStyle.backgroundColor.copy(alpha = it))) },
-                valueRange = 0f..1f
+                valueRange = 0f..1f,
             )
         }
 
@@ -165,18 +169,18 @@ fun SubtitleCustomizer(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.subtitle_bold_text), style = MaterialTheme.typography.labelLarge)
             Switch(
                 checked = currentStyle.isBold,
-                onCheckedChange = { onStyleChange(currentStyle.copy(isBold = it)) }
+                onCheckedChange = { onStyleChange(currentStyle.copy(isBold = it)) },
             )
         }
 
         OutlinedButton(
             onClick = { onStyleChange(SubtitleStyle()) },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.subtitle_reset_default))
         }
@@ -187,22 +191,23 @@ fun SubtitleCustomizer(
 private fun ColorSwatch(
     color: Color,
     selected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Box(
-        modifier = Modifier
-            .size(42.dp)
-            .clip(CircleShape)
-            .background(color)
-            .border(
-                width = if (selected) 3.dp else 1.dp,
-                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                shape = CircleShape
-            )
-            .clickable(onClick = onClick)
+        modifier =
+            Modifier
+                .size(42.dp)
+                .clip(CircleShape)
+                .background(color)
+                .border(
+                    width = if (selected) 3.dp else 1.dp,
+                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                    shape = CircleShape,
+                ).clickable(onClick = onClick),
     )
 }
 
-private fun sameRgb(first: Color, second: Color): Boolean {
-    return (first.toArgb() and 0x00FFFFFF) == (second.toArgb() and 0x00FFFFFF)
-}
+private fun sameRgb(
+    first: Color,
+    second: Color,
+): Boolean = (first.toArgb() and 0x00FFFFFF) == (second.toArgb() and 0x00FFFFFF)

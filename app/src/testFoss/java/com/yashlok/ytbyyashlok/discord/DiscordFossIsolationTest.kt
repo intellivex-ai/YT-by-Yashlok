@@ -6,14 +6,15 @@ import org.junit.Test
 class DiscordFossIsolationTest {
     @Test
     fun `foss classpath excludes functional Discord implementation`() {
-        val forbiddenClasses = listOf(
-            "com.yashlok.ytbyyashlok.discord.DiscordTokenStore",
-            "com.yashlok.ytbyyashlok.discord.DiscordAuthTokens",
-            "com.yashlok.ytbyyashlok.discord.DiscordPlaybackSource",
-            "com.yashlok.ytbyyashlok.discord.DiscordPresenceCoordinator",
-            "com.yashlok.ytbyyashlok.discord.KizzyDiscordPresenceTransport",
-            "com.yashlok.ytbyyashlok.discord.KizzyGatewayProtocol",
-        )
+        val forbiddenClasses =
+            listOf(
+                "com.yashlok.ytbyyashlok.discord.DiscordTokenStore",
+                "com.yashlok.ytbyyashlok.discord.DiscordAuthTokens",
+                "com.yashlok.ytbyyashlok.discord.DiscordPlaybackSource",
+                "com.yashlok.ytbyyashlok.discord.DiscordPresenceCoordinator",
+                "com.yashlok.ytbyyashlok.discord.KizzyDiscordPresenceTransport",
+                "com.yashlok.ytbyyashlok.discord.KizzyGatewayProtocol",
+            )
 
         forbiddenClasses.forEach { className ->
             assertThat(runCatching { Class.forName(className) }.isFailure).isTrue()

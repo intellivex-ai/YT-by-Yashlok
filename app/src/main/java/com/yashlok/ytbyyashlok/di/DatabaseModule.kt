@@ -15,60 +15,41 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
-
     @Provides
     @Singleton
-    fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase {
-        return AppDatabase.getDatabase(context)
-    }
+    fun provideAppDatabase(
+        @ApplicationContext context: Context,
+    ): AppDatabase = AppDatabase.getDatabase(context)
 
     @Provides
-    fun provideVideoDao(database: AppDatabase): VideoDao {
-        return database.videoDao()
-    }
+    fun provideVideoDao(database: AppDatabase): VideoDao = database.videoDao()
 
     @Provides
-    fun providePlaylistDao(database: AppDatabase): PlaylistDao {
-        return database.playlistDao()
-    }
+    fun providePlaylistDao(database: AppDatabase): PlaylistDao = database.playlistDao()
 
     @Provides
-    fun provideNotificationDao(database: AppDatabase): NotificationDao {
-        return database.notificationDao()
-    }
+    fun provideNotificationDao(database: AppDatabase): NotificationDao = database.notificationDao()
 
     @Provides
-    fun provideCacheDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.CacheDao {
-        return database.cacheDao()
-    }
+    fun provideCacheDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.CacheDao = database.cacheDao()
 
     @Provides
-    fun provideDownloadDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.DownloadDao {
-        return database.downloadDao()
-    }
+    fun provideDownloadDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.DownloadDao = database.downloadDao()
 
     @Provides
-    fun provideRecognitionHistoryDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.RecognitionHistoryDao {
-        return database.recognitionHistoryDao()
-    }
+    fun provideRecognitionHistoryDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.RecognitionHistoryDao =
+        database.recognitionHistoryDao()
 
     @Provides
-    fun provideSubscriptionGroupDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.SubscriptionGroupDao {
-        return database.subscriptionGroupDao()
-    }
+    fun provideSubscriptionGroupDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.SubscriptionGroupDao =
+        database.subscriptionGroupDao()
 
     @Provides
-    fun provideWatchHistoryDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.WatchHistoryDao {
-        return database.watchHistoryDao()
-    }
+    fun provideWatchHistoryDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.WatchHistoryDao = database.watchHistoryDao()
 
     @Provides
-    fun provideSyncLogDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.SyncLogDao {
-        return database.syncLogDao()
-    }
+    fun provideSyncLogDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.SyncLogDao = database.syncLogDao()
 
     @Provides
-    fun provideSyncPeerDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.SyncPeerDao {
-        return database.syncPeerDao()
-    }
+    fun provideSyncPeerDao(database: AppDatabase): com.yashlok.ytbyyashlok.data.local.dao.SyncPeerDao = database.syncPeerDao()
 }

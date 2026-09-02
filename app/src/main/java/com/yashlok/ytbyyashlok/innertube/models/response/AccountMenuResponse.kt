@@ -2,8 +2,8 @@ package com.yashlok.ytbyyashlok.innertube.models.response
 
 import com.yashlok.ytbyyashlok.innertube.models.AccountInfo
 import com.yashlok.ytbyyashlok.innertube.models.Runs
-import com.yashlok.ytbyyashlok.innertube.models.Thumbnails
 import com.yashlok.ytbyyashlok.innertube.models.Thumbnail
+import com.yashlok.ytbyyashlok.innertube.models.Thumbnails
 import kotlinx.serialization.Serializable
 
 @Serializable

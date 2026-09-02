@@ -8,8 +8,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import com.yashlok.ytbyyashlok.R
 import com.yashlok.ytbyyashlok.data.local.*
 import com.yashlok.ytbyyashlok.data.local.entity.WatchHistoryEntity
@@ -60,6 +58,8 @@ import com.yashlok.ytbyyashlok.utils.PerformanceDispatcher
 import com.yashlok.ytbyyashlok.utils.ThumbnailUrlResolver
 import com.yashlok.ytbyyashlok.utils.distinctBestImageUrls
 import com.yashlok.ytbyyashlok.utils.parsePremiereTimestamp
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

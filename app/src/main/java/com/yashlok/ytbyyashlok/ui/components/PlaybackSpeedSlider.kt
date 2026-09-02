@@ -40,26 +40,27 @@ private const val NORMAL_PLAYBACK_SPEED = 1.0f
 private const val MAX_SLIDER_PLAYBACK_SPEED = 4.0f
 private const val PLAYBACK_SPEED_STEP = 0.05f
 
-private val defaultPlaybackSpeeds = listOf(
-    0.25f,
-    0.5f,
-    0.75f,
-    1.0f,
-    1.25f,
-    1.5f,
-    1.75f,
-    2.0f,
-    2.5f,
-    3.0f,
-    3.5f,
-    4.0f
-)
+private val defaultPlaybackSpeeds =
+    listOf(
+        0.25f,
+        0.5f,
+        0.75f,
+        1.0f,
+        1.25f,
+        1.5f,
+        1.75f,
+        2.0f,
+        2.5f,
+        3.0f,
+        3.5f,
+        4.0f,
+    )
 
 private val defaultSliderPresets = listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f)
 
 internal fun playbackSpeedOptions(
     customSpeedsEnabled: Boolean,
-    customSpeedPresetsRaw: String
+    customSpeedPresetsRaw: String,
 ): List<Float> {
     if (!customSpeedsEnabled || customSpeedPresetsRaw.isBlank()) return defaultPlaybackSpeeds
 
@@ -74,13 +75,14 @@ internal fun playbackSpeedOptions(
 
 internal fun playbackSpeedSliderPresets(
     customSpeedsEnabled: Boolean,
-    customSpeedPresetsRaw: String
-): List<Float> = if (customSpeedsEnabled) {
-    playbackSpeedOptions(customSpeedsEnabled = true, customSpeedPresetsRaw)
-        .filter { it <= MAX_SLIDER_PLAYBACK_SPEED }
-} else {
-    defaultSliderPresets
-}
+    customSpeedPresetsRaw: String,
+): List<Float> =
+    if (customSpeedsEnabled) {
+        playbackSpeedOptions(customSpeedsEnabled = true, customSpeedPresetsRaw)
+            .filter { it <= MAX_SLIDER_PLAYBACK_SPEED }
+    } else {
+        defaultSliderPresets
+    }
 
 private fun sliderToSpeed(progress: Float): Float {
     val center = 0.5f
@@ -96,16 +98,18 @@ private fun sliderToSpeed(progress: Float): Float {
 private fun speedToSlider(speed: Float): Float {
     val clamped = speed.coerceIn(MIN_PLAYBACK_SPEED, MAX_SLIDER_PLAYBACK_SPEED)
     return if (clamped <= NORMAL_PLAYBACK_SPEED) {
-        val t = sqrt(
-            (clamped - MIN_PLAYBACK_SPEED) /
-                (NORMAL_PLAYBACK_SPEED - MIN_PLAYBACK_SPEED)
-        )
+        val t =
+            sqrt(
+                (clamped - MIN_PLAYBACK_SPEED) /
+                    (NORMAL_PLAYBACK_SPEED - MIN_PLAYBACK_SPEED),
+            )
         t * 0.5f
     } else {
-        val t = sqrt(
-            (clamped - NORMAL_PLAYBACK_SPEED) /
-                (MAX_SLIDER_PLAYBACK_SPEED - NORMAL_PLAYBACK_SPEED)
-        )
+        val t =
+            sqrt(
+                (clamped - NORMAL_PLAYBACK_SPEED) /
+                    (MAX_SLIDER_PLAYBACK_SPEED - NORMAL_PLAYBACK_SPEED),
+            )
         0.5f + t * 0.5f
     }
 }
@@ -122,7 +126,7 @@ internal fun PlaybackSpeedSlider(
     quickPresets: List<Float>,
     onSpeedSelected: (Float) -> Unit,
     onSpeedSelectionFinished: (Float) -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var sliderProgress by remember { mutableStateOf(speedToSlider(currentSpeed)) }
     var lastAppliedSpeed by remember { mutableFloatStateOf(currentSpeed) }
@@ -145,39 +149,42 @@ internal fun PlaybackSpeedSlider(
     }
 
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = if (roundedSpeed == NORMAL_PLAYBACK_SPEED) {
-                stringResource(R.string.normal)
-            } else {
-                stringResource(R.string.playback_speed_multiplier_precise, roundedSpeed)
-            },
+            text =
+                if (roundedSpeed == NORMAL_PLAYBACK_SPEED) {
+                    stringResource(R.string.normal)
+                } else {
+                    stringResource(R.string.playback_speed_multiplier_precise, roundedSpeed)
+                },
             style = MaterialTheme.typography.displaySmall,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.primary,
         )
 
         Spacer(Modifier.height(16.dp))
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             IconButton(
                 onClick = {
-                    val speed = (roundedSpeed - PLAYBACK_SPEED_STEP)
-                        .coerceAtLeast(MIN_PLAYBACK_SPEED)
+                    val speed =
+                        (roundedSpeed - PLAYBACK_SPEED_STEP)
+                            .coerceAtLeast(MIN_PLAYBACK_SPEED)
                     selectSpeed(speed)
                     onSpeedSelectionFinished(speed)
-                }
+                },
             ) {
                 Icon(
                     imageVector = Icons.Filled.Remove,
-                    contentDescription = stringResource(R.string.speed_slider_decrease)
+                    contentDescription = stringResource(R.string.speed_slider_decrease),
                 )
             }
             Slider(
@@ -193,42 +200,45 @@ internal fun PlaybackSpeedSlider(
                 onValueChangeFinished = {
                     onSpeedSelectionFinished(lastAppliedSpeed)
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             IconButton(
                 onClick = {
-                    val speed = (roundedSpeed + PLAYBACK_SPEED_STEP)
-                        .coerceAtMost(MAX_SLIDER_PLAYBACK_SPEED)
+                    val speed =
+                        (roundedSpeed + PLAYBACK_SPEED_STEP)
+                            .coerceAtMost(MAX_SLIDER_PLAYBACK_SPEED)
                     selectSpeed(speed)
                     onSpeedSelectionFinished(speed)
-                }
+                },
             ) {
                 Icon(
                     imageVector = Icons.Filled.Add,
-                    contentDescription = stringResource(R.string.speed_slider_increase)
+                    contentDescription = stringResource(R.string.speed_slider_increase),
                 )
             }
         }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = stringResource(
-                    R.string.playback_speed_multiplier,
-                    MIN_PLAYBACK_SPEED.toString()
-                ),
+                text =
+                    stringResource(
+                        R.string.playback_speed_multiplier,
+                        MIN_PLAYBACK_SPEED.toString(),
+                    ),
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = stringResource(
-                    R.string.playback_speed_multiplier,
-                    MAX_SLIDER_PLAYBACK_SPEED.toString()
-                ),
+                text =
+                    stringResource(
+                        R.string.playback_speed_multiplier,
+                        MAX_SLIDER_PLAYBACK_SPEED.toString(),
+                    ),
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 
@@ -236,7 +246,7 @@ internal fun PlaybackSpeedSlider(
 
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         ) {
             quickPresets.forEach { preset ->
                 FilterChip(
@@ -247,13 +257,14 @@ internal fun PlaybackSpeedSlider(
                     },
                     label = {
                         Text(
-                            text = if (preset == NORMAL_PLAYBACK_SPEED) {
-                                stringResource(R.string.normal)
-                            } else {
-                                stringResource(R.string.playback_speed_multiplier, preset.toString())
-                            }
+                            text =
+                                if (preset == NORMAL_PLAYBACK_SPEED) {
+                                    stringResource(R.string.normal)
+                                } else {
+                                    stringResource(R.string.playback_speed_multiplier, preset.toString())
+                                },
                         )
-                    }
+                    },
                 )
             }
         }

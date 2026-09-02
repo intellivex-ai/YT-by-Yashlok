@@ -1,7 +1,6 @@
 package com.yashlok.ytbyyashlok.sync
 
 import android.content.Context
-import dagger.hilt.android.qualifiers.ApplicationContext
 import com.yashlok.ytbyyashlok.R
 import com.yashlok.ytbyyashlok.sync.apply.PeerInfo
 import com.yashlok.ytbyyashlok.sync.apply.ReceivedCollection
@@ -26,6 +25,7 @@ import com.yashlok.ytbyyashlok.sync.transport.SyncConnection
 import com.yashlok.ytbyyashlok.sync.transport.SyncForegroundService
 import com.yashlok.ytbyyashlok.sync.transport.WsClient
 import com.yashlok.ytbyyashlok.sync.transport.WsServer
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

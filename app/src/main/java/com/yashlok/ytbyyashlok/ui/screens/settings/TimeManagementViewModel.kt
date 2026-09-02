@@ -3,12 +3,12 @@ package com.yashlok.ytbyyashlok.ui.screens.settings
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import com.yashlok.ytbyyashlok.R
 import com.yashlok.ytbyyashlok.data.local.LocalDataManager
 import com.yashlok.ytbyyashlok.data.local.ViewHistory
 import com.yashlok.ytbyyashlok.notification.ReminderManager
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

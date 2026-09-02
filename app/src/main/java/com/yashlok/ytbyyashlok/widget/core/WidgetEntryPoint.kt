@@ -1,12 +1,12 @@
 package com.yashlok.ytbyyashlok.widget.core
 
 import android.content.Context
+import com.yashlok.ytbyyashlok.data.recommendation.music.MusicBrainEngine
+import com.yashlok.ytbyyashlok.data.video.VideoDownloadManager
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
-import com.yashlok.ytbyyashlok.data.recommendation.music.MusicBrainEngine
-import com.yashlok.ytbyyashlok.data.video.VideoDownloadManager
 
 /**
  * Glance widgets can't use constructor injection (the framework instantiates them),

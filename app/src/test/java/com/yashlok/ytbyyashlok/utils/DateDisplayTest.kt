@@ -14,8 +14,8 @@ class DateDisplayTest {
             resolveDisplayUploadTimestamp(
                 date = "1 hour ago",
                 timestampFallbackMs = publicationTimestamp,
-                nowMillis = now
-            )
+                nowMillis = now,
+            ),
         )
     }
 
@@ -28,8 +28,8 @@ class DateDisplayTest {
             resolveDisplayUploadTimestamp(
                 date = "1 hour ago",
                 timestampFallbackMs = 0L,
-                nowMillis = now
-            )
+                nowMillis = now,
+            ),
         )
     }
 
@@ -42,8 +42,8 @@ class DateDisplayTest {
             resolveDisplayUploadTimestamp(
                 date = "2 years ago",
                 timestampFallbackMs = now,
-                nowMillis = now
-            )
+                nowMillis = now,
+            ),
         )
     }
 }

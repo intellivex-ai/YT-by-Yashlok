@@ -5,8 +5,9 @@ internal fun resolvePlayerQualityLabel(
     effectiveQuality: Int,
     autoLabel: String,
     autoWithHeightLabel: String,
-): String = when {
-    currentQuality > 0 -> currentQuality.toString()
-    effectiveQuality > 0 -> autoWithHeightLabel
-    else -> autoLabel
-}
+): String =
+    when {
+        currentQuality > 0 -> currentQuality.toString()
+        effectiveQuality > 0 -> autoWithHeightLabel
+        else -> autoLabel
+    }

@@ -19,7 +19,6 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.google.gson.Gson
-import dagger.hilt.android.AndroidEntryPoint
 import com.yashlok.ytbyyashlok.MainActivity
 import com.yashlok.ytbyyashlok.R
 import com.yashlok.ytbyyashlok.data.local.PlayerPreferences
@@ -35,6 +34,7 @@ import com.yashlok.ytbyyashlok.player.sabr.integration.SabrDownloadEngine
 import com.yashlok.ytbyyashlok.player.sabr.integration.SabrStreamInfo
 import com.yashlok.ytbyyashlok.player.stream.InnerTubeVideoStreamExtractor
 import com.yashlok.ytbyyashlok.player.stream.VideoCodecUtils
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

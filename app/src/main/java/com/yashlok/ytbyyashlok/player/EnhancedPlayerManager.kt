@@ -1691,7 +1691,11 @@ class EnhancedPlayerManager private constructor() {
                             _playerState.value =
                                 _playerState.value.copy(
                                     isBuffering = false,
-                                    error = appContext?.getString(com.yashlok.ytbyyashlok.R.string.error_unable_to_load_next_video).orEmpty(),
+                                    error =
+                                        appContext
+                                            ?.getString(
+                                                com.yashlok.ytbyyashlok.R.string.error_unable_to_load_next_video,
+                                            ).orEmpty(),
                                 )
                             releaseAdvanceWakeLock()
                             return@launch
@@ -1802,7 +1806,8 @@ class EnhancedPlayerManager private constructor() {
                         _playerState.value.copy(
                             isBuffering = false,
                             error =
-                                e.message ?: appContext?.getString(com.yashlok.ytbyyashlok.R.string.error_unable_to_load_next_video).orEmpty(),
+                                e.message
+                                    ?: appContext?.getString(com.yashlok.ytbyyashlok.R.string.error_unable_to_load_next_video).orEmpty(),
                         )
                     releaseAdvanceWakeLock()
                 } finally {

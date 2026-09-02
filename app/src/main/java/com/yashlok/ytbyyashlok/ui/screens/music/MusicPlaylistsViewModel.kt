@@ -5,8 +5,6 @@ import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import com.yashlok.ytbyyashlok.R
 import com.yashlok.ytbyyashlok.data.local.PlaylistRepository
 import com.yashlok.ytbyyashlok.data.local.entity.VideoEntity
@@ -15,6 +13,8 @@ import com.yashlok.ytbyyashlok.data.music.DownloadManager
 import com.yashlok.ytbyyashlok.data.music.YouTubeMusicService
 import com.yashlok.ytbyyashlok.data.repository.YouTubeRepository
 import com.yashlok.ytbyyashlok.ui.screens.playlists.PlaylistInfo
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

@@ -15,12 +15,12 @@ import kotlinx.coroutines.launch
 
 /**
  * Manages audio-related features like skip silence and playback speed.
- * 
+ *
  * Uses ExoPlayer's built-in [ExoPlayer.setSkipSilenceEnabled] instead of a manual
  * [SilenceSkippingAudioProcessor] to avoid audio-video desync. The built-in API
  * correctly adjusts the media clock when silence is removed, keeping audio and
  * video in perfect sync.
- * 
+ *
  * **External Audio Processor Compatibility:**
  * This manager works with external audio processors like James DSP.
  * The audio session ID is exposed via [Media3MusicService.currentAudioSessionId]
@@ -29,20 +29,20 @@ import kotlinx.coroutines.launch
 @UnstableApi
 class AudioFeaturesManager(
     private val scope: CoroutineScope,
-    private val stateFlow: MutableStateFlow<EnhancedPlayerState>
+    private val stateFlow: MutableStateFlow<EnhancedPlayerState>,
 ) {
     companion object {
         private const val TAG = "AudioFeaturesManager"
-        
+
         /**
          * Get the current audio session ID for external audio processors.
          * Returns 0 if no active session exists.
-         * 
+         *
          * External apps like James DSP can use this to target Flow's audio output.
          */
         fun getAudioSessionId(): Int = Media3MusicService.currentAudioSessionId
     }
-    
+
     private var playerRef: ExoPlayer? = null
 
     private var pendingSkipSilence: Boolean? = null
@@ -70,7 +70,7 @@ class AudioFeaturesManager(
             pendingStableVolume = null
         }
     }
-    
+
     /**
      * Clear the player reference (call on release).
      */
@@ -79,7 +79,7 @@ class AudioFeaturesManager(
         loudnessEnhancer = null
         playerRef = null
     }
-    
+
     /**
      * Set skip silence state internally (without persisting).
      * Uses ExoPlayer's built-in skipSilenceEnabled for correct A/V sync.
@@ -94,11 +94,14 @@ class AudioFeaturesManager(
         }
         stateFlow.value = stateFlow.value.copy(isSkipSilenceEnabled = isEnabled)
     }
-    
+
     /**
      * Toggle skip silence and persist the preference.
      */
-    fun toggleSkipSilence(isEnabled: Boolean, context: Context?) {
+    fun toggleSkipSilence(
+        isEnabled: Boolean,
+        context: Context?,
+    ) {
         setSkipSilenceInternal(isEnabled)
         context?.let { ctx ->
             scope.launch {
@@ -106,11 +109,14 @@ class AudioFeaturesManager(
             }
         }
     }
-    
+
     /**
      * Set playback speed.
      */
-    fun setPlaybackSpeed(player: ExoPlayer?, speed: Float) {
+    fun setPlaybackSpeed(
+        player: ExoPlayer?,
+        speed: Float,
+    ) {
         desiredPlaybackSpeed = speed
         stateFlow.value = stateFlow.value.copy(playbackSpeed = speed)
         val target = player ?: playerRef
@@ -122,13 +128,16 @@ class AudioFeaturesManager(
         }
     }
 
-    fun setVolumeBoost(player: ExoPlayer?, volume: Float) {
+    fun setVolumeBoost(
+        player: ExoPlayer?,
+        volume: Float,
+    ) {
         player?.let { exoPlayer ->
             exoPlayer.volume = volume
             Log.d(TAG, "Digital volume set to: $volume")
         }
     }
-    
+
     /**
      * Observe skip silence preference changes.
      */
@@ -160,7 +169,10 @@ class AudioFeaturesManager(
     /**
      * Toggle stable volume (audio normalization via LoudnessEnhancer) and persist preference.
      */
-    fun toggleStableVolume(isEnabled: Boolean, context: Context?) {
+    fun toggleStableVolume(
+        isEnabled: Boolean,
+        context: Context?,
+    ) {
         val player = playerRef
         if (player != null) {
             applyLoudnessEnhancer(player, isEnabled)
@@ -175,17 +187,21 @@ class AudioFeaturesManager(
         }
     }
 
-    private fun applyLoudnessEnhancer(player: ExoPlayer, enable: Boolean) {
+    private fun applyLoudnessEnhancer(
+        player: ExoPlayer,
+        enable: Boolean,
+    ) {
         try {
             loudnessEnhancer?.release()
             loudnessEnhancer = null
             if (enable) {
                 val sessionId = player.audioSessionId
                 if (sessionId != android.media.AudioTrack.ERROR_BAD_VALUE && sessionId != 0) {
-                    loudnessEnhancer = LoudnessEnhancer(sessionId).apply {
-                        setTargetGain(600) 
-                        enabled = true
-                    }
+                    loudnessEnhancer =
+                        LoudnessEnhancer(sessionId).apply {
+                            setTargetGain(600)
+                            enabled = true
+                        }
                     Log.d(TAG, "LoudnessEnhancer enabled on session $sessionId")
                 }
             } else {

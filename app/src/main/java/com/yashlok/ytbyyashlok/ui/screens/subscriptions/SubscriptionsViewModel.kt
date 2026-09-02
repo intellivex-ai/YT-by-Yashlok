@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import com.yashlok.ytbyyashlok.data.local.ChannelSubscription
 import com.yashlok.ytbyyashlok.data.local.PlayerPreferences
 import com.yashlok.ytbyyashlok.data.local.SubscriptionRepository
@@ -23,6 +22,7 @@ import com.yashlok.ytbyyashlok.innertube.models.YouTubeClient
 import com.yashlok.ytbyyashlok.utils.PerformanceDispatcher
 import com.yashlok.ytbyyashlok.utils.ThumbnailUrlResolver
 import com.yashlok.ytbyyashlok.utils.formatYouTubeRelativeTime
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable

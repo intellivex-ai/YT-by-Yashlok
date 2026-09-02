@@ -13,10 +13,11 @@ internal fun sanitizeDisplayAspectRatio(aspectRatio: Float): Float =
 internal fun sourceVideoAspectRatio(dimensions: Iterable<Pair<Int, Int>>): Float? {
     // YouTube's smallest renditions can have visibly rounded dimensions. The largest
     // advertised rendition most closely represents the video's authored display ratio.
-    val sourceDimensions = dimensions
-        .filter { (width, height) -> width > 0 && height > 0 }
-        .maxByOrNull { (width, height) -> width.toLong() * height.toLong() }
-        ?: return null
+    val sourceDimensions =
+        dimensions
+            .filter { (width, height) -> width > 0 && height > 0 }
+            .maxByOrNull { (width, height) -> width.toLong() * height.toLong() }
+            ?: return null
     return sourceDimensions.first.toFloat() / sourceDimensions.second.toFloat()
 }
 

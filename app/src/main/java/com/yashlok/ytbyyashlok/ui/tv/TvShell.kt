@@ -88,20 +88,20 @@ fun TvShell(
 
     Box(modifier = modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(start = dimens.railCollapsedWidth)
-                .focusProperties {
-                    @OptIn(ExperimentalComposeUiApi::class)
-                    exit = { direction ->
-                        if (direction == FocusDirection.Left) {
-                            railFocusRequester
-                        } else {
-                            FocusRequester.Default
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(start = dimens.railCollapsedWidth)
+                    .focusProperties {
+                        @OptIn(ExperimentalComposeUiApi::class)
+                        exit = { direction ->
+                            if (direction == FocusDirection.Left) {
+                                railFocusRequester
+                            } else {
+                                FocusRequester.Default
+                            }
                         }
-                    }
-                }
-                .focusGroup(),
+                    }.focusGroup(),
         ) {
             Box(modifier = Modifier.weight(1f)) {
                 TvNavHost(
@@ -129,17 +129,19 @@ fun TvShell(
             onSelected = ::selectTab,
             onFocusChanged = { railHasFocus = it },
             selectedFocusRequester = railFocusRequester,
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .fillMaxHeight(),
+            modifier =
+                Modifier
+                    .align(Alignment.CenterStart)
+                    .fillMaxHeight(),
         )
 
-        val backAction = TvBackModel.resolve(
-            isOnDetailRoute = isOnDetailRoute,
-            hasTabHistory = tabHistory.isNotEmpty(),
-            currentTab = currentTab,
-            railHasFocus = railHasFocus,
-        )
+        val backAction =
+            TvBackModel.resolve(
+                isOnDetailRoute = isOnDetailRoute,
+                hasTabHistory = tabHistory.isNotEmpty(),
+                currentTab = currentTab,
+                railHasFocus = railHasFocus,
+            )
         BackHandler(enabled = backAction != TvBackAction.EXIT) {
             when (backAction) {
                 TvBackAction.POP_DETAIL -> navController.popBackStack()

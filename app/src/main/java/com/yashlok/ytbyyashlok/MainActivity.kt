@@ -25,7 +25,6 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.gson.JsonParser
-import dagger.hilt.android.AndroidEntryPoint
 import com.yashlok.ytbyyashlok.BuildConfig
 import com.yashlok.ytbyyashlok.data.local.AppUiModePreferences
 import com.yashlok.ytbyyashlok.data.local.LocalDataManager
@@ -54,6 +53,7 @@ import com.yashlok.ytbyyashlok.utils.AppLanguageManager
 import com.yashlok.ytbyyashlok.utils.FlowCrashHandler
 import com.yashlok.ytbyyashlok.utils.UpdateInfo
 import com.yashlok.ytbyyashlok.utils.UpdateManager
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

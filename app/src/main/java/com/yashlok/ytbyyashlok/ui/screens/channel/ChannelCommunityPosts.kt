@@ -43,43 +43,52 @@ internal fun ChannelCommunityPosts(
         contentPadding = contentPadding,
     ) {
         when {
-            isLoading && posts.isEmpty() -> item(key = "posts_loading") {
-                Box(
-                    modifier = Modifier
-                        .fillParentMaxSize()
-                        .padding(32.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CircularProgressIndicator()
+            isLoading && posts.isEmpty() -> {
+                item(key = "posts_loading") {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillParentMaxSize()
+                                .padding(32.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CircularProgressIndicator()
+                    }
                 }
             }
 
-            errorLog != null && posts.isEmpty() -> item(key = "posts_error") {
-                Box(
-                    modifier = Modifier
-                        .fillParentMaxSize(),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    ChannelRequestErrorState(
-                        message = stringResource(R.string.community_posts_load_failed),
-                        errorLog = errorLog,
-                        onRetry = onRetry,
-                    )
+            errorLog != null && posts.isEmpty() -> {
+                item(key = "posts_error") {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillParentMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        ChannelRequestErrorState(
+                            message = stringResource(R.string.community_posts_load_failed),
+                            errorLog = errorLog,
+                            onRetry = onRetry,
+                        )
+                    }
                 }
             }
 
-            posts.isEmpty() -> item(key = "posts_empty") {
-                Box(
-                    modifier = Modifier
-                        .fillParentMaxSize()
-                        .padding(32.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = stringResource(R.string.community_posts_empty),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+            posts.isEmpty() -> {
+                item(key = "posts_empty") {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillParentMaxSize()
+                                .padding(32.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.community_posts_empty),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
 
@@ -99,9 +108,10 @@ internal fun ChannelCommunityPosts(
                     item(key = "posts_load_more") {
                         LaunchedEffect(posts.size) { onLoadMore() }
                         Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             if (isLoadingMore) {

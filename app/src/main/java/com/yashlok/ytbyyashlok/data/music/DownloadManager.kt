@@ -10,7 +10,6 @@ import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadService
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import dagger.hilt.android.qualifiers.ApplicationContext
 import com.yashlok.ytbyyashlok.data.download.DownloadUtil
 import com.yashlok.ytbyyashlok.data.local.entity.DownloadItemStatus
 import com.yashlok.ytbyyashlok.data.local.safePreferencesDataStore
@@ -21,6 +20,7 @@ import com.yashlok.ytbyyashlok.service.ExoDownloadService
 import com.yashlok.ytbyyashlok.ui.screens.music.MusicTrack
 import com.yashlok.ytbyyashlok.ui.screens.music.withTypedArtists
 import com.yashlok.ytbyyashlok.utils.MusicPlayerUtils
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

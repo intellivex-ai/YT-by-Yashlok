@@ -8,8 +8,6 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import com.yashlok.ytbyyashlok.R
 import com.yashlok.ytbyyashlok.data.local.ChannelSubscription
 import com.yashlok.ytbyyashlok.data.local.SubscriptionRepository
@@ -27,6 +25,8 @@ import com.yashlok.ytbyyashlok.innertube.pages.CommunityPost
 import com.yashlok.ytbyyashlok.ui.youtubeChannelUrl
 import com.yashlok.ytbyyashlok.utils.PerformanceDispatcher
 import com.yashlok.ytbyyashlok.utils.ThumbnailUrlResolver
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -111,7 +111,9 @@ class ChannelViewModel
         }
 
         private val _playlistsPagingFlow = MutableStateFlow<Flow<PagingData<com.yashlok.ytbyyashlok.data.model.Playlist>>?>(null)
-        val playlistsPagingFlow: StateFlow<Flow<PagingData<com.yashlok.ytbyyashlok.data.model.Playlist>>?> = _playlistsPagingFlow.asStateFlow()
+        val playlistsPagingFlow: StateFlow<Flow<PagingData<com.yashlok.ytbyyashlok.data.model.Playlist>>?> =
+            _playlistsPagingFlow
+                .asStateFlow()
 
         // Eagerly loaded full video lists (all pages) for filter support
         private val _videosAll = MutableStateFlow<List<Video>>(emptyList())

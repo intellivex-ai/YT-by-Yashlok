@@ -21,10 +21,11 @@ internal fun QueueModeIconButton(
     IconButton(
         onClick = onClick,
         modifier = modifier.size(40.dp),
-        colors = IconButtonDefaults.iconButtonColors(
-            containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-            contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-        ),
+        colors =
+            IconButtonDefaults.iconButtonColors(
+                containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+                contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+            ),
     ) {
         Icon(
             imageVector = imageVector,

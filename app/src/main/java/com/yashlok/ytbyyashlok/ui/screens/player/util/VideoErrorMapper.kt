@@ -1,7 +1,7 @@
 package com.yashlok.ytbyyashlok.ui.screens.player.util
 
-import android.util.Log
 import android.content.Context
+import android.util.Log
 import com.yashlok.ytbyyashlok.R
 import org.schabi.newpipe.extractor.exceptions.AccountTerminatedException
 import org.schabi.newpipe.extractor.exceptions.AgeRestrictedContentException
@@ -25,7 +25,6 @@ import java.net.UnknownHostException
  * strings suitable for the Flow player's snackbar / error panel.
  */
 object VideoErrorMapper {
-
     private const val TAG = "VideoErrorMapper"
 
     /**
@@ -43,7 +42,7 @@ object VideoErrorMapper {
         /** Whether it is worth retrying (show a Retry button). */
         val isRetryable: Boolean = true,
         /** Whether this can be "fixed" by the user (vs. a server-side restriction). */
-        val isUserActionable: Boolean = false
+        val isUserActionable: Boolean = false,
     )
 
     /**
@@ -54,53 +53,61 @@ object VideoErrorMapper {
      * @param throwable   The exception to map.
      * @param videoId     Optional video ID — used only for log output.
      */
-    fun from(context: Context, throwable: Throwable?, videoId: String? = null): VideoError {
+    fun from(
+        context: Context,
+        throwable: Throwable?,
+        videoId: String? = null,
+    ): VideoError {
         Log.w(TAG, "Mapping error for video=$videoId: ${throwable?.javaClass?.simpleName}: ${throwable?.message}")
 
         return when {
-
             // ── Content restriction exceptions (NewPipe Extractor) ────────────
 
-            throwable is AgeRestrictedContentException ->
+            throwable is AgeRestrictedContentException -> {
                 VideoError(
                     message = context.getString(R.string.error_age_restricted),
                     hint = context.getString(R.string.error_age_restricted_hint),
                     isRetryable = false,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
-            throwable is PrivateContentException ->
+            throwable is PrivateContentException -> {
                 VideoError(
                     message = context.getString(R.string.error_private_video),
                     hint = context.getString(R.string.error_private_video_hint),
                     isRetryable = false,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
             throwable is GeographicRestrictionException ||
-            throwable is UnsupportedContentInCountryException ->
+                throwable is UnsupportedContentInCountryException -> {
                 VideoError(
                     message = context.getString(R.string.error_geo_restricted),
                     hint = context.getString(R.string.error_geo_restricted_hint),
                     isRetryable = false,
-                    isUserActionable = true
+                    isUserActionable = true,
                 )
+            }
 
-            throwable is PaidContentException ->
+            throwable is PaidContentException -> {
                 VideoError(
                     message = context.getString(R.string.error_paid_content),
                     hint = context.getString(R.string.error_paid_content_hint),
                     isRetryable = false,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
-            throwable is YoutubeMusicPremiumContentException ->
+            throwable is YoutubeMusicPremiumContentException -> {
                 VideoError(
                     message = context.getString(R.string.error_yt_music_premium),
                     hint = context.getString(R.string.error_yt_music_premium_hint),
                     isRetryable = false,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
             throwable is AccountTerminatedException -> {
                 val reason = throwable.message?.takeIf { it.isNotBlank() }
@@ -108,78 +115,86 @@ object VideoErrorMapper {
                     message = context.getString(R.string.error_channel_terminated),
                     hint = if (reason != null) reason else context.getString(R.string.error_channel_terminated_hint),
                     isRetryable = false,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
             }
 
-            throwable is ReCaptchaException ->
+            throwable is ReCaptchaException -> {
                 VideoError(
                     message = context.getString(R.string.error_captcha),
                     hint = context.getString(R.string.error_captcha_hint),
                     isRetryable = true,
-                    isUserActionable = true
+                    isUserActionable = true,
                 )
+            }
 
             // Generic "content not available" must come AFTER the specific sub-classes above
-            throwable is ContentNotAvailableException ->
+            throwable is ContentNotAvailableException -> {
                 VideoError(
                     message = context.getString(R.string.error_not_available),
                     hint = context.getString(R.string.error_not_available_hint),
                     isRetryable = false,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
-            throwable is ContentNotSupportedException ->
+            throwable is ContentNotSupportedException -> {
                 VideoError(
                     message = context.getString(R.string.error_not_supported),
                     hint = context.getString(R.string.error_not_supported_hint),
                     isRetryable = false,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
             // ── Network / connectivity errors ─────────────────────────────────
 
-            throwable is UnknownHostException ->
+            throwable is UnknownHostException -> {
                 VideoError(
                     message = context.getString(R.string.error_no_internet),
                     hint = context.getString(R.string.error_no_internet_hint),
                     isRetryable = true,
-                    isUserActionable = true
+                    isUserActionable = true,
                 )
+            }
 
-            throwable is SocketTimeoutException ->
+            throwable is SocketTimeoutException -> {
                 VideoError(
                     message = context.getString(R.string.error_timeout),
                     hint = context.getString(R.string.error_timeout_hint),
                     isRetryable = true,
-                    isUserActionable = true
+                    isUserActionable = true,
                 )
+            }
 
-            throwable is kotlinx.coroutines.TimeoutCancellationException ->
+            throwable is kotlinx.coroutines.TimeoutCancellationException -> {
                 VideoError(
                     message = context.getString(R.string.error_timeout), // Use common connection reset title
                     hint = context.getString(R.string.error_timeout_hint),
                     isRetryable = true,
-                    isUserActionable = true
+                    isUserActionable = true,
                 )
+            }
 
-            throwable != null && isNetworkRelated(throwable) ->
+            throwable != null && isNetworkRelated(throwable) -> {
                 VideoError(
                     message = context.getString(R.string.error_network),
                     hint = context.getString(R.string.error_network_hint),
                     isRetryable = true,
-                    isUserActionable = true
+                    isUserActionable = true,
                 )
+            }
 
             // ── ExoPlayer / media source errors ──────────────────────────────
 
-            throwable != null && isExoHttpForbidden(throwable) ->
+            throwable != null && isExoHttpForbidden(throwable) -> {
                 VideoError(
                     message = context.getString(R.string.error_http_forbidden),
                     hint = context.getString(R.string.error_http_forbidden_hint),
                     isRetryable = true,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
             throwable != null && isExoHttpError(throwable) -> {
                 val code = getExoHttpCode(throwable) ?: ""
@@ -187,80 +202,86 @@ object VideoErrorMapper {
                     message = context.getString(R.string.error_http_general, code.toString()),
                     hint = context.getString(R.string.error_http_general_hint, code.toString()),
                     isRetryable = true,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
             }
 
-            throwable != null && isExoSourceError(throwable) ->
+            throwable != null && isExoSourceError(throwable) -> {
                 VideoError(
                     message = context.getString(R.string.error_stream_failed),
                     hint = context.getString(R.string.error_stream_failed_hint),
                     isRetryable = true,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
-            throwable != null && isExoRendererError(throwable) ->
+            throwable != null && isExoRendererError(throwable) -> {
                 VideoError(
                     message = context.getString(R.string.error_codec_issue),
                     hint = context.getString(R.string.error_codec_issue_hint),
                     isRetryable = true,
-                    isUserActionable = true
+                    isUserActionable = true,
                 )
+            }
 
-            throwable != null && isExoError(throwable) ->
+            throwable != null && isExoError(throwable) -> {
                 VideoError(
                     message = context.getString(R.string.error_playback_failed),
                     hint = context.getString(R.string.error_playback_failed_hint),
                     isRetryable = true,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
             // ── NewPipe parsing error (extraction failed, not network) ────────
 
-            throwable is ExtractionException ->
+            throwable is ExtractionException -> {
                 VideoError(
                     message = context.getString(R.string.error_extraction_failed),
                     hint = context.getString(R.string.error_extraction_failed_hint),
                     isRetryable = true,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
             // ── Fallback ─────────────────────────────────────────────────────
 
-            throwable != null ->
+            throwable != null -> {
                 VideoError(
                     message = context.getString(R.string.error_generic),
                     hint = buildFallbackHint(throwable),
                     isRetryable = true,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
 
-            else ->
+            else -> {
                 VideoError(
                     message = context.getString(R.string.error_generic),
                     hint = context.getString(R.string.error_generic_hint),
                     isRetryable = true,
-                    isUserActionable = false
+                    isUserActionable = false,
                 )
+            }
         }
     }
 
     /**
      * Convenience overload for the timeout-only path where no exception is available.
      */
-    fun fromTimeout(context: Context): VideoError = VideoError(
-        message = context.getString(R.string.error_timeout),
-        hint = context.getString(R.string.error_timeout_hint),
-        isRetryable = true,
-        isUserActionable = true
-    )
+    fun fromTimeout(context: Context): VideoError =
+        VideoError(
+            message = context.getString(R.string.error_timeout),
+            hint = context.getString(R.string.error_timeout_hint),
+            isRetryable = true,
+            isUserActionable = true,
+        )
 
     // ── Private helpers ───────────────────────────────────────────────────────
 
-    private fun isNetworkRelated(t: Throwable): Boolean {
-        return t is java.io.IOException ||
+    private fun isNetworkRelated(t: Throwable): Boolean =
+        t is java.io.IOException ||
             t.cause?.let { isNetworkRelated(it) } == true
-    }
 
     /** Returns true when [t] is an ExoPlaybackException with an HTTP 403 cause. */
     private fun isExoHttpForbidden(t: Throwable): Boolean {
@@ -270,7 +291,9 @@ object VideoErrorMapper {
             if (cause.javaClass.simpleName != "InvalidResponseCodeException") return false
             val codeField = cause.javaClass.getField("responseCode")
             (codeField.get(cause) as? Int) == 403
-        } catch (_: Exception) { false }
+        } catch (_: Exception) {
+            false
+        }
     }
 
     /** Returns true when [t] is an ExoPlaybackException with any non-2xx HTTP cause. */
@@ -279,7 +302,9 @@ object VideoErrorMapper {
             if (t.javaClass.simpleName != "ExoPlaybackException") return false
             val cause = t.cause ?: return false
             cause.javaClass.simpleName == "InvalidResponseCodeException"
-        } catch (_: Exception) { false }
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun getExoHttpCode(t: Throwable): Int? {
@@ -287,7 +312,9 @@ object VideoErrorMapper {
             val cause = t.cause ?: return null
             val field = cause.javaClass.getField("responseCode")
             field.get(cause) as? Int
-        } catch (_: Exception) { null }
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun isExoSourceError(t: Throwable): Boolean {
@@ -295,7 +322,9 @@ object VideoErrorMapper {
             if (t.javaClass.simpleName != "ExoPlaybackException") return false
             val typeField = t.javaClass.getField("type")
             (typeField.get(t) as? Int) == 0 // TYPE_SOURCE = 0
-        } catch (_: Exception) { false }
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun isExoRendererError(t: Throwable): Boolean {
@@ -303,19 +332,20 @@ object VideoErrorMapper {
             if (t.javaClass.simpleName != "ExoPlaybackException") return false
             val typeField = t.javaClass.getField("type")
             (typeField.get(t) as? Int) == 1 // TYPE_RENDERER = 1
-        } catch (_: Exception) { false }
+        } catch (_: Exception) {
+            false
+        }
     }
 
-    private fun isExoError(t: Throwable): Boolean =
-        t.javaClass.simpleName == "ExoPlaybackException"
+    private fun isExoError(t: Throwable): Boolean = t.javaClass.simpleName == "ExoPlaybackException"
 
     private fun buildFallbackHint(t: Throwable): String {
         // Provide a minimal technical hint without leaking a raw stack trace.
         val type = t.javaClass.simpleName
-        val msg  = t.message?.take(120)?.let { if (it.isNotBlank()) it else null }
+        val msg = t.message?.take(120)?.let { if (it.isNotBlank()) it else null }
         return when {
             msg != null -> "$type: $msg"
-            else        -> "Error type: $type. Please try again or restart the app."
+            else -> "Error type: $type. Please try again or restart the app."
         }
     }
 }

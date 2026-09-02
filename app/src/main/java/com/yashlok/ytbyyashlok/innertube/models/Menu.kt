@@ -30,11 +30,12 @@ data class Menu(
                 val icon: Icon,
                 val serviceEndpoint: NavigationEndpoint,
             )
+
             @Serializable
             data class ToggleMenuServiceRenderer(
                 val defaultIcon: Icon,
                 val defaultServiceEndpoint: DefaultServiceEndpoint,
-                val toggledServiceEndpoint: ToggledServiceEndpoint?
+                val toggledServiceEndpoint: ToggledServiceEndpoint?,
             )
         }
 

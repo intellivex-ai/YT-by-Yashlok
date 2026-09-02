@@ -31,11 +31,12 @@ val Warning = Color(0xFFFF9800)
 val Info = Color(0xFF2196F3)
 
 // Shimmer Colors
-val ShimmerColorShades = listOf(
-    Color(0xFF3A3A3A),
-    Color(0xFF4A4A4A),
-    Color(0xFF3A3A3A)
-)
+val ShimmerColorShades =
+    listOf(
+        Color(0xFF3A3A3A),
+        Color(0xFF4A4A4A),
+        Color(0xFF3A3A3A),
+    )
 
 // Light Theme Color Scheme
 object LightThemeColors {

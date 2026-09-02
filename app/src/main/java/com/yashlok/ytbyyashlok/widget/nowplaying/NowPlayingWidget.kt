@@ -19,7 +19,6 @@ import com.yashlok.ytbyyashlok.widget.core.widgetColorsFlow
 import kotlinx.coroutines.flow.first
 
 class NowPlayingWidget : GlanceAppWidget() {
-
     companion object {
         val COMPACT = DpSize(110.dp, 48.dp)
         val WIDE = DpSize(180.dp, 48.dp)
@@ -31,7 +30,10 @@ class NowPlayingWidget : GlanceAppWidget() {
 
     override val sizeMode = SizeMode.Responsive(setOf(COMPACT, WIDE, LARGE))
 
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
+    override suspend fun provideGlance(
+        context: Context,
+        id: GlanceId,
+    ) {
         val density = context.resources.displayMetrics.density
         val artworkPx = (ARTWORK_DP * density).toInt()
 

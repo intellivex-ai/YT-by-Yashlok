@@ -48,26 +48,28 @@ fun widgetColorsFlow(context: Context): Flow<ColorProviders> {
     val appContext = context.applicationContext
     return widgetThemeSignatureFlow(appContext).map { signature ->
         androidx.glance.material3.ColorProviders(
-            light = resolveFlowColorScheme(
-                context = appContext,
-                isSystemDark = false,
-                themeMode = signature.themeMode,
-                themeVariant = signature.themeVariant,
-                customThemePalettes = signature.customThemePalettes,
-                systemLightThemeMode = signature.systemLightThemeMode,
-                systemDarkThemeMode = signature.systemDarkThemeMode,
-                systemDarkThemeVariant = signature.systemDarkThemeVariant,
-            ),
-            dark = resolveFlowColorScheme(
-                context = appContext,
-                isSystemDark = true,
-                themeMode = signature.themeMode,
-                themeVariant = signature.themeVariant,
-                customThemePalettes = signature.customThemePalettes,
-                systemLightThemeMode = signature.systemLightThemeMode,
-                systemDarkThemeMode = signature.systemDarkThemeMode,
-                systemDarkThemeVariant = signature.systemDarkThemeVariant,
-            ),
+            light =
+                resolveFlowColorScheme(
+                    context = appContext,
+                    isSystemDark = false,
+                    themeMode = signature.themeMode,
+                    themeVariant = signature.themeVariant,
+                    customThemePalettes = signature.customThemePalettes,
+                    systemLightThemeMode = signature.systemLightThemeMode,
+                    systemDarkThemeMode = signature.systemDarkThemeMode,
+                    systemDarkThemeVariant = signature.systemDarkThemeVariant,
+                ),
+            dark =
+                resolveFlowColorScheme(
+                    context = appContext,
+                    isSystemDark = true,
+                    themeMode = signature.themeMode,
+                    themeVariant = signature.themeVariant,
+                    customThemePalettes = signature.customThemePalettes,
+                    systemLightThemeMode = signature.systemLightThemeMode,
+                    systemDarkThemeMode = signature.systemDarkThemeMode,
+                    systemDarkThemeVariant = signature.systemDarkThemeVariant,
+                ),
         )
     }
 }

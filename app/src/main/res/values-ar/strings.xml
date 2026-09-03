@@ -2120,8 +2120,8 @@
     <string name="discord_presence_privacy_body">عند التفعيل، يشارك Flow عنوان الفيديو المشغل، أو المقاطع القصيرة (Short)، أو البث المباشر، أو الأغنية، مع اسم المنشئ أو الفنان، والغلاف، وتوقيت التشغيل مع Discord. هذا الإعداد معطّل افتراضياً. يتم تشفير رمز جلسة Discord الخاص بك باستخدام Android Keystore ولا يتم إضافته مطلقاً إلى سجلات التطبيق.</string>
     <string name="discord_presence_gateway_warning">يستخدم Flow اتصالا بآلية (Self-bot) غير رسمية عبر رمز حساب Discord الخاص بك، وليس عبر نظام OAuth. هذا يخالف شروط خدمة Discord وقد يؤدي إلى تعليق حسابك أو إغلاقه نهائياً. كما قد تتسبب التطبيقات غير المدعومة في إثارة تنبيهات تسريب الرمز، أو طلب إعادة تعيين كلمة المرور، أو اختيارات CAPTCHA، أو قفل الحساب لطلب التحقق برقم الهاتف.</string>
     <string name="discord_presence_risk_dialog_title">هل تقبل مخاطر استخدام حساب Discord؟</string>
-    <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow.aedev.me</string>
+    <string name="about_creator_name">Yashlok Singh</string>
+    <string name="about_website_address">https://github.com/intellivex-ai/YT-by-Yashlok</string>
     <string name="about_reddit">Reddit</string>
     <string name="about_reddit_subtitle">r/Flow_Official</string>
     <string name="about_license_name">GNU GPL v3</string>

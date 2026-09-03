@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2026 Yashlok Singh
  *
  * This file is part of Flow (https://github.com/intellivex-ai/YT-by-Yashlok).
  * Test-source-set only — never shipped in the APK.

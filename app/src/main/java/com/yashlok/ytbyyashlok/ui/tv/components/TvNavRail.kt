@@ -6,6 +6,7 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -107,20 +108,11 @@ fun TvNavRail(
             ) {
                 // Two-layer brand badge (tight crop) tinted from the active
                 // color scheme, so the logo follows all 28 theme modes.
-                Box {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_flow_badge_shape),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(width = 48.dp, height = 36.dp),
-                    )
-                    Icon(
-                        painter = painterResource(R.drawable.ic_flow_badge_glyph),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(width = 48.dp, height = 36.dp),
-                    )
-                }
+                Image(
+                    painter = painterResource(R.drawable.ic_flow_logo),
+                    contentDescription = null,
+                    modifier = Modifier.size(width = 48.dp, height = 36.dp),
+                )
                 AnimatedVisibility(
                     visible = expanded,
                     enter = fadeIn() + expandHorizontally(),

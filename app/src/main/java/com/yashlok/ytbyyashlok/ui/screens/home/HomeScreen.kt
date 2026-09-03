@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -36,6 +37,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -586,35 +588,11 @@ private fun FlowHeaderLogoIcon(
     onToggleDeepFlow: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val onPrimaryColor = MaterialTheme.colorScheme.onPrimary
     val haptic = LocalHapticFeedback.current
 
-    val bgPath =
-        remember {
-            PathParser().parsePathString(FLOW_LOGO_BG_PATH).toPath()
-        }
-    val glyphPath =
-        remember {
-            PathParser().parsePathString(FLOW_LOGO_GLYPH_PATH).toPath()
-        }
-    val incognitoPath =
-        remember {
-            PathParser().parsePathString(FLOW_INCOGNITO_GLYPH_PATH).toPath()
-        }
-
-    val glyphAlpha by animateFloatAsState(
-        targetValue = if (isDeepFlowActive) 0f else 1f,
-        animationSpec = tween(durationMillis = 250),
-        label = "deepFlowGlyphAlpha",
-    )
-    val incognitoAlpha by animateFloatAsState(
-        targetValue = if (isDeepFlowActive) 1f else 0f,
-        animationSpec = tween(durationMillis = 250),
-        label = "deepFlowIncognitoAlpha",
-    )
-
-    Canvas(
+    Image(
+        painter = painterResource(id = R.drawable.ic_flow_logo),
+        contentDescription = null,
         modifier =
             modifier.combinedClickable(
                 onClick = {},
@@ -623,26 +601,5 @@ private fun FlowHeaderLogoIcon(
                     onToggleDeepFlow()
                 },
             ),
-    ) {
-        val sx = size.width / 24f
-        val sy = size.height / 24f
-        drawContext.canvas.save()
-        drawContext.canvas.scale(sx, sy)
-        drawPath(path = bgPath, color = primaryColor)
-
-        if (glyphAlpha > 0f) {
-            drawPath(path = glyphPath, color = onPrimaryColor.copy(alpha = glyphAlpha))
-        }
-        if (incognitoAlpha > 0f) {
-            val incognitoScale = 0.65f
-            val incognitoOffset = 12f * (1f - incognitoScale)
-            drawContext.canvas.save()
-            drawContext.canvas.translate(incognitoOffset, incognitoOffset)
-            drawContext.canvas.scale(incognitoScale, incognitoScale)
-            drawPath(path = incognitoPath, color = onPrimaryColor.copy(alpha = incognitoAlpha))
-            drawContext.canvas.restore()
-        }
-
-        drawContext.canvas.restore()
-    }
+    )
 }

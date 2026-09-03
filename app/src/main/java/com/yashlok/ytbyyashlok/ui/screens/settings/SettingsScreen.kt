@@ -986,16 +986,6 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                         )
                         SettingsItem(
-                            icon = Icons.Outlined.AppShortcut,
-                            title = stringResource(R.string.settings_item_app_icon),
-                            subtitle = stringResource(R.string.settings_item_app_icon_subtitle),
-                            onClick = onNavigateToAppIconPicker,
-                        )
-                        HorizontalDivider(
-                            Modifier.padding(start = 56.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                        )
-                        SettingsItem(
                             icon = Icons.Outlined.Tune,
                             title = stringResource(R.string.settings_item_player_appearance),
                             subtitle = stringResource(R.string.settings_item_player_appearance_subtitle),
@@ -1046,16 +1036,6 @@ fun SettingsScreen(
                             title = stringResource(R.string.settings_item_player),
                             subtitle = stringResource(R.string.settings_item_player_subtitle),
                             onClick = onNavigateToPlayerSettings,
-                        )
-                        HorizontalDivider(
-                            Modifier.padding(start = 56.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                        )
-                        SettingsItem(
-                            icon = Icons.Outlined.Share,
-                            title = stringResource(R.string.discord_presence_title),
-                            subtitle = discordSettingsSummary,
-                            onClick = onNavigateToDiscordSettings,
                         )
                         HorizontalDivider(
                             Modifier.padding(start = 56.dp),

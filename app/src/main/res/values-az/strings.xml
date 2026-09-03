@@ -1208,7 +1208,7 @@
     <string name="newpipe_extractor_subtitle">Əsas çıxarış kitabxanası</string>
     <string name="about_license">Lisenziya</string>
     <string name="about_changelog">Dəyişiklik jurnalı</string>
-    <string name="whats_new_in_flow">Flow-da yeniliklər</string>
+    <string name="whats_new_in_flow">YT by Yashlok-da yeniliklər</string>
     <string name="about_device_info">Cihaz məlumatı</string>
     <string name="gnu_license_full_title">GNU Ümumi İctimai Lisenziyası</string>
     <string name="loading_ellipsis">Yüklənir...</string>
@@ -1547,7 +1547,7 @@
     <string name="check_for_updates">Yeniləmələri yoxla</string>
     <string name="check_for_updates_subtitle">Ən son versiyanı yoxlamaq üçün toxunun</string>
     <string name="checking_for_updates">Yeniləmələr yoxlanılır…</string>
-    <string name="flow_is_up_to_date">Flow güncəldir!</string>
+    <string name="flow_is_up_to_date">YT by Yashlok güncəldir!</string>
     <string name="update_check_failed">Yeniləmələri yoxlamaq mümkün olmadı. Bağlantınızı yoxlayın.</string>
     <string name="export_engine_data">Mühərrik profilini ixrac et</string>
     <string name="export_engine_data_subtitle">Süni intellekt şəxsiyyətinizin və öyrənmə məlumatlarınızın ehtiyat nüsxəsini yaradın</string>

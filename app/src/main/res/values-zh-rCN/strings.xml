@@ -1208,7 +1208,7 @@
     <string name="newpipe_extractor_subtitle">核心提取库</string>
     <string name="about_license">许可证</string>
     <string name="about_changelog">变更日志</string>
-    <string name="whats_new_in_flow">Flow 的新功能</string>
+    <string name="whats_new_in_flow">YT by Yashlok 的新功能</string>
     <string name="about_device_info">设备信息</string>
     <string name="gnu_license_full_title">GNU 通用公共许可证</string>
     <string name="loading_ellipsis">加载中...</string>
@@ -1547,7 +1547,7 @@
     <string name="check_for_updates">检查更新</string>
     <string name="check_for_updates_subtitle">点击查看最新版本</string>
     <string name="checking_for_updates">正在检查更新...</string>
-    <string name="flow_is_up_to_date">Flow 已更新！</string>
+    <string name="flow_is_up_to_date">YT by Yashlok 已更新！</string>
     <string name="update_check_failed">无法检查更新。检查您的连接。</string>
     <string name="export_engine_data">导出引擎画像</string>
     <string name="export_engine_data_subtitle">备份您的 AI 个性和学习数据</string>

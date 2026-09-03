@@ -877,7 +877,7 @@
     <string name="newpipe_extractor_subtitle">Libreria di estrazione principale</string>
     <string name="about_license">Licenza</string>
     <string name="about_changelog">Changelog</string>
-    <string name="whats_new_in_flow">Novità in Flow</string>
+    <string name="whats_new_in_flow">Novità in YT by Yashlok</string>
     <string name="about_device_info">Informazioni sul dispositivo</string>
     <string name="gnu_license_full_title">Licenza Pubblica Generica GNU</string>
     <string name="loading_ellipsis">Caricamento…</string>
@@ -1124,7 +1124,7 @@
     <string name="check_for_updates">Controlla aggiornamenti</string>
     <string name="check_for_updates_subtitle">Tocca per controllare l\'ultima versione disponibile</string>
     <string name="checking_for_updates">Controllo aggiornamenti in corso…</string>
-    <string name="flow_is_up_to_date">Flow è aggiornato!</string>
+    <string name="flow_is_up_to_date">YT by Yashlok è aggiornato!</string>
     <string name="update_check_failed">Impossibile verificare gli aggiornamenti. Controlla la tua connessione.</string>
     <string name="export_engine_data">Esporta profilo dell\'algoritmo</string>
     <string name="export_engine_data_subtitle">Esegui il backup della tua personalità AI e dei dati di apprendimento</string>

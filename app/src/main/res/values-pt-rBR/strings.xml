@@ -1249,7 +1249,7 @@
     <string name="about_license">Licença</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="about_changelog">Registro de alterações</string>
-    <string name="whats_new_in_flow">O que há de novo no Flow</string>
+    <string name="whats_new_in_flow">O que há de novo no YT by Yashlok</string>
     <string name="about_device_info">Informações do dispositivo</string>
     <string name="gnu_license_full_title">GNU General Public License</string>
     <string name="loading_ellipsis">Carregando...</string>
@@ -1584,7 +1584,7 @@
     <string name="check_for_updates">Verificar atualizações</string>
     <string name="check_for_updates_subtitle">Toque para verificar a versão mais recente</string>
     <string name="checking_for_updates">Verificando atualizações…</string>
-    <string name="flow_is_up_to_date">Flow está atualizado!</string>
+    <string name="flow_is_up_to_date">YT by Yashlok está atualizado!</string>
     <string name="update_check_failed">Não foi possível verificar as atualizações. Verifica sua conexão.</string>
     <string name="export_engine_data">Exportar perfil do motor</string>
     <string name="export_engine_data_subtitle">Faça cópia de seus dados de aprendizado e personalidade IA</string>

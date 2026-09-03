@@ -108,14 +108,6 @@ fun TvAboutSettingsPane(modifier: Modifier = Modifier) {
                     onClick = { context.openUrl(FLOW_LICENSE_URL) },
                 )
             }
-            item(key = "newpipe") {
-                TvNavRow(
-                    label = stringResource(R.string.newpipe_extractor_title),
-                    supportingText = stringResource(R.string.newpipe_extractor_subtitle),
-                    leadingIcon = Icons.Outlined.Extension,
-                    onClick = { context.openUrl(NEWPIPE_EXTRACTOR_URL) },
-                )
-            }
 
             item(key = "device-header") {
                 TvAboutSectionHeader(stringResource(R.string.section_device))

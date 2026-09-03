@@ -933,7 +933,7 @@
     <string name="newpipe_extractor_title">Extractor de NewPipe</string>
     <string name="newpipe_extractor_subtitle">Biblioteca de extracción central</string>
     <string name="about_website">Sitio web</string>
-    <string name="whats_new_in_flow">Novedades en Flow</string>
+    <string name="whats_new_in_flow">Novedades en YT by Yashlok</string>
     <string name="about_device_info">Información del dispositivo</string>
     <string name="about_license">Licencia</string>
     <string name="loading_ellipsis">Cargando...</string>
@@ -1154,7 +1154,7 @@
     <string name="cast_disconnected">Reparto desconectado</string>
     <string name="check_for_updates_subtitle">Toque para buscar la última versión</string>
     <string name="checking_for_updates">Buscando actualizaciones…</string>
-    <string name="flow_is_up_to_date">¡Flow está actualizado!</string>
+    <string name="flow_is_up_to_date">¡YT by Yashlok está actualizado!</string>
     <string name="export_engine_data">Perfil del motor de exportación</string>
     <string name="export_engine_data_subtitle">Haga una copia de seguridad de sus datos de aprendizaje y personalidad de IA</string>
     <string name="update_check_failed">No se pudieron buscar actualizaciones. Comprueba tu conexión.</string>

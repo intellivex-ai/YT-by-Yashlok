@@ -961,7 +961,7 @@
     <string name="newpipe_extractor_subtitle">Pustaka ekstraksi inti</string>
     <string name="about_license">Lisensi</string>
     <string name="about_changelog">Catatan Perubahan</string>
-    <string name="whats_new_in_flow">Yang baru di Flow</string>
+    <string name="whats_new_in_flow">Yang baru di YT by Yashlok</string>
     <string name="about_device_info">Info Perangkat</string>
     <string name="gnu_license_full_title">Lisensi Publik Umum GNU</string>
     <string name="loading_ellipsis">Memuat...</string>
@@ -1206,7 +1206,7 @@
     <string name="check_for_updates">Periksa Pembaruan</string>
     <string name="check_for_updates_subtitle">Ketuk untuk memeriksa versi terbaru</string>
     <string name="checking_for_updates">Memeriksa pembaruan…</string>
-    <string name="flow_is_up_to_date">Flow sudah terbaru!</string>
+    <string name="flow_is_up_to_date">YT by Yashlok sudah terbaru!</string>
     <string name="update_check_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi Anda.</string>
     <string name="export_engine_data">Ekspor Profil Mesin</string>
     <string name="export_engine_data_subtitle">Buat cadangan kepribadian AI &amp; data pembelajaran Anda</string>

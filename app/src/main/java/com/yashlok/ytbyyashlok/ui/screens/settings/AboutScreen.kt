@@ -216,15 +216,6 @@ fun AboutScreen(
                     onClick = { showLicenseDialog = true },
                 )
             }
-            item { AboutRowDivider() }
-            item {
-                AboutRow(
-                    icon = Icons.Outlined.Extension,
-                    title = stringResource(R.string.newpipe_extractor_title),
-                    subtitle = stringResource(R.string.newpipe_extractor_subtitle),
-                    onClick = { openUrl(context, "https://github.com/TeamNewPipe/NewPipeExtractor") },
-                )
-            }
             item { HorizontalDivider(modifier = Modifier.padding(top = 8.dp)) }
 
             item { AboutSectionLabel(stringResource(R.string.section_device)) }

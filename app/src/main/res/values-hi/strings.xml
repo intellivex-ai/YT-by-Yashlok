@@ -789,7 +789,7 @@
     <string name="newpipe_extractor_subtitle">कोर निष्कर्षण लाइब्रेरी</string>
     <string name="about_license">लाइसेंस</string>
     <string name="about_changelog">परिवर्तन सूची</string>
-    <string name="whats_new_in_flow">फ्लो में नया क्या है</string>
+    <string name="whats_new_in_flow">YT by Yashlok में नया क्या है</string>
     <string name="about_device_info">डिवाइस जानकारी</string>
     <string name="gnu_license_full_title">GNU जनरल पब्लिक लाइसेंस</string>
     <string name="loading_ellipsis">लोड हो रहा है..।</string>
@@ -1026,7 +1026,7 @@
     <string name="check_for_updates">अपडेट्स के लिए जाँचें</string>
     <string name="check_for_updates_subtitle">नया वर्शन चेक करने के लिए टैप करें</string>
     <string name="checking_for_updates">अपडेट की जाँच की जा रही है…</string>
-    <string name="flow_is_up_to_date">Flow अपडेटेड है!</string>
+    <string name="flow_is_up_to_date">YT by Yashlok अपडेटेड है!</string>
     <string name="update_check_failed">अपडेट की जाँच नहीं की जा सकी। अपना कनेक्शन जाँचें।</string>
     <string name="export_engine_data">इंजन प्रोफ़ाइल निर्यात करें</string>
     <string name="export_engine_data_subtitle">अपने AI व्यक्तित्व और सीखने के डेटा का बैकअप लें</string>

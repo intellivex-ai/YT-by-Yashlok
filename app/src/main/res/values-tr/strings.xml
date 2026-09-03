@@ -1331,7 +1331,7 @@
     <string name="check_for_updates">Güncellemeleri Denetle</string>
     <string name="check_for_updates_subtitle">En son sürümü denetlemek için dokun</string>
     <string name="checking_for_updates">Güncellemeler denetleniyor…</string>
-    <string name="flow_is_up_to_date">Flow güncel!</string>
+    <string name="flow_is_up_to_date">YT by Yashlok güncel!</string>
     <string name="update_check_failed">Güncellemeler denetlenemedi. Bağlantını kontrol et.</string>
     <string name="export_engine_data">Motor Profilini Dışa Aktar</string>
     <string name="export_engine_data_subtitle">Yapay zeka kişiliğini ve öğrenme verilerini yedekle</string>

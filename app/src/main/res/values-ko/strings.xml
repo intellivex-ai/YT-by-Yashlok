@@ -1207,7 +1207,7 @@
     <string name="newpipe_extractor_subtitle">핵심 추출 라이브러리</string>
     <string name="about_license">라이선스</string>
     <string name="about_changelog">변경 기록</string>
-    <string name="whats_new_in_flow">Flow의 새로운 기능</string>
+    <string name="whats_new_in_flow">YT by Yashlok의 새로운 기능</string>
     <string name="about_device_info">기기 정보</string>
     <string name="gnu_license_full_title">GNU 일반 공중 사용 허가서</string>
     <string name="loading_ellipsis">불러오는 중...</string>
@@ -1546,7 +1546,7 @@
     <string name="check_for_updates">업데이트 확인</string>
     <string name="check_for_updates_subtitle">탭하여 최신 버전을 확인하세요</string>
     <string name="checking_for_updates">업데이트를 확인하는 중…</string>
-    <string name="flow_is_up_to_date">Flow가 최신 버전입니다!</string>
+    <string name="flow_is_up_to_date">YT by Yashlok가 최신 버전입니다!</string>
     <string name="update_check_failed">업데이트를 확인할 수 없습니다. 연결 상태를 확인하세요.</string>
     <string name="export_engine_data">엔진 프로필 내보내기</string>
     <string name="export_engine_data_subtitle">AI 성향 및 학습 데이터를 백업합니다</string>

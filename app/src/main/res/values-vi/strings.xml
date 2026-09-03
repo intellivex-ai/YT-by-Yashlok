@@ -1214,7 +1214,7 @@
     <string name="about_license">Giấy phép</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="about_changelog">Nhật ký thay đổi</string>
-    <string name="whats_new_in_flow">Có gì mới trong Flow</string>
+    <string name="whats_new_in_flow">Có gì mới trong YT by Yashlok</string>
     <string name="about_device_info">Thông tin thiết bị</string>
     <string name="gnu_license_full_title">Giấy phép GNU General Public</string>
     <string name="loading_ellipsis">Đang tải…</string>
@@ -1556,7 +1556,7 @@
     <string name="check_for_updates">Kiểm tra cập nhật</string>
     <string name="check_for_updates_subtitle">Chạm để kiểm tra bản mới</string>
     <string name="checking_for_updates">Đang kiểm tra cập nhật…</string>
-    <string name="flow_is_up_to_date">Flow đã cập nhật!</string>
+    <string name="flow_is_up_to_date">YT by Yashlok đã cập nhật!</string>
     <string name="update_check_failed">Không thể kiểm tra. Kiểm tra kết nối.</string>
     <string name="export_engine_data">Xuất hồ sơ động cơ</string>
     <string name="export_engine_data_subtitle">Sao lưu dữ liệu trí tuệ nhân tạo &amp; học hỏi</string>

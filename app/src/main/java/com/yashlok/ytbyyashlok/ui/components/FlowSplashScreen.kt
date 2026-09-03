@@ -164,7 +164,7 @@ fun FlowSplashScreen(onAnimationFinished: () -> Unit) {
 
                 // 2. The Text (Optional)
                 Text(
-                    text = "Flow",
+                    text = stringResource(R.string.app_name),
                     color = textColor,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,

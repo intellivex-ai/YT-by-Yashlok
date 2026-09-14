@@ -40,6 +40,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.ThumbDown
 import androidx.compose.material.icons.outlined.ThumbUp
@@ -52,6 +54,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -68,21 +71,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.input.pointer.util.addPointerInputChange
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.yashlok.ytbyyashlok.R
+import com.yashlok.ytbyyashlok.data.model.Comment
+import com.yashlok.ytbyyashlok.innertube.YouTube
+import kotlinx.coroutines.launch
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -90,13 +97,10 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.request.crossfade
-import com.yashlok.ytbyyashlok.R
-import com.yashlok.ytbyyashlok.data.model.Comment
 import com.yashlok.ytbyyashlok.data.model.distinctByNonBlankKey
 import com.yashlok.ytbyyashlok.utils.formatLikeCount
 import com.yashlok.ytbyyashlok.utils.formatRichText
 import com.yashlok.ytbyyashlok.utils.formatTimeAgo
-import kotlinx.coroutines.launch
 
 enum class CommentSortFilter {
     TOP,
@@ -167,6 +171,8 @@ fun FlowCommentsBottomSheet(
     collapsedHeight: Dp = 0.dp,
     onSheetProgressChange: (Float) -> Unit = {},
     dismissOnOutsideTap: Boolean = false,
+    videoId: String? = null,
+    onSignInClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
@@ -360,6 +366,105 @@ fun FlowCommentsBottomSheet(
                             .fillMaxWidth()
                             .weight(1f),
                 )
+
+                if (videoId != null) {
+                    var commentInputText by remember { mutableStateOf("") }
+                    var isPosting by remember { mutableStateOf(false) }
+                    val context = LocalContext.current
+                    val isLoggedIn = YouTube.isLoggedIn
+
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+
+                    if (isLoggedIn) {
+                        Row(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            OutlinedTextField(
+                                value = commentInputText,
+                                onValueChange = { commentInputText = it },
+                                placeholder = {
+                                    Text(
+                                        stringResource(R.string.comment_add_hint),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                },
+                                modifier = Modifier.weight(1f),
+                                maxLines = 3,
+                                shape = MaterialTheme.shapes.medium,
+                                singleLine = false,
+                                enabled = !isPosting,
+                            )
+
+                            Spacer(modifier = Modifier.width(8.dp))
+
+                            IconButton(
+                                onClick = {
+                                    val textToPost = commentInputText.trim()
+                                    if (textToPost.isNotBlank() && !isPosting) {
+                                        isPosting = true
+                                        coroutineScope.launch {
+                                            val result = YouTube.createComment(videoId, textToPost)
+                                            isPosting = false
+                                            if (result.isSuccess) {
+                                                commentInputText = ""
+                                                android.widget.Toast.makeText(
+                                                    context,
+                                                    context.getString(R.string.comment_posted),
+                                                    android.widget.Toast.LENGTH_SHORT,
+                                                ).show()
+                                            } else {
+                                                android.widget.Toast.makeText(
+                                                    context,
+                                                    context.getString(R.string.comment_post_failed),
+                                                    android.widget.Toast.LENGTH_SHORT,
+                                                ).show()
+                                            }
+                                        }
+                                    }
+                                },
+                                enabled = commentInputText.isNotBlank() && !isPosting,
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.Send,
+                                    contentDescription = stringResource(R.string.comment_post),
+                                    tint = if (commentInputText.isNotBlank() && !isPosting) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                    },
+                                )
+                            }
+                        }
+                    } else if (onSignInClick != null) {
+                        Row(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clickable { onSignInClick() }
+                                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.AccountCircle,
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(R.string.comment_sign_in_to_comment),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                    }
+                }
             }
         }
     }

@@ -32,6 +32,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.yashlok.ytbyyashlok.MainActivity
+import com.yashlok.ytbyyashlok.data.local.AccountPreferences
 import com.yashlok.ytbyyashlok.data.local.PlayerPreferences
 import com.yashlok.ytbyyashlok.data.model.Video
 import com.yashlok.ytbyyashlok.data.recommendation.FlowNeuroEngine
@@ -55,6 +56,8 @@ import com.yashlok.ytbyyashlok.ui.components.rememberPlayerDraggableState
 import com.yashlok.ytbyyashlok.ui.screens.home.HomeViewModel
 import com.yashlok.ytbyyashlok.ui.screens.notifications.NotificationViewModel
 import com.yashlok.ytbyyashlok.ui.screens.player.VideoPlayerViewModel
+import com.yashlok.ytbyyashlok.innertube.YouTube
+import com.yashlok.ytbyyashlok.ui.screens.account.AccountSheet
 import com.yashlok.ytbyyashlok.ui.theme.CustomThemePalettes
 import com.yashlok.ytbyyashlok.ui.theme.ThemeMode
 import com.yashlok.ytbyyashlok.ui.theme.ThemeVariant
@@ -100,6 +103,10 @@ fun FlowApp(
     )
 
     val preferences = remember { PlayerPreferences(context) }
+    val accountPreferences = remember { AccountPreferences(context) }
+    val accountAvatarUrl by accountPreferences.accountAvatarUrl.collectAsStateWithLifecycle(null)
+    var showAccountSheet by remember { mutableStateOf(false) }
+
     val isHomeNavigationEnabled by preferences.homeNavigationEnabled.collectAsState(initial = true)
     val isShortsNavigationEnabled by preferences.effectiveShortsNavigationEnabled.collectAsState(initial = true)
     val isMusicNavigationEnabled by preferences.musicNavigationEnabled.collectAsState(initial = true)
@@ -545,6 +552,7 @@ fun FlowApp(
                             unreadNotifications = notificationViewModel.unreadCount,
                             onOpenNotifications = { navController.navigate("notifications") },
                             onOpenSettings = { navController.navigate("settings") },
+                            onOpenAccount = { showAccountSheet = true },
                         ) {
                             NavHost(
                                 navController = navController,
@@ -612,6 +620,32 @@ fun FlowApp(
                                     },
                                 )
                             }
+                        }
+
+                        // Account bottom sheet — shown when user taps their avatar
+                        if (showAccountSheet) {
+                            AccountSheet(
+                                accountPreferences = accountPreferences,
+                                onSignIn = {
+                                    showAccountSheet = false
+                                    navController.navigate("account_login")
+                                },
+                                onOpenSync = {
+                                    showAccountSheet = false
+                                    navController.navigate("account_sync")
+                                },
+                                onSignOut = {
+                                    showAccountSheet = false
+                                    YouTube.signOut()
+                                    kotlinx.coroutines.CoroutineScope(
+                                        kotlinx.coroutines.SupervisorJob() +
+                                            kotlinx.coroutines.Dispatchers.IO,
+                                    ).launch {
+                                        accountPreferences.clearAll()
+                                    }
+                                },
+                                onDismiss = { showAccountSheet = false },
+                            )
                         }
                     }
                 }

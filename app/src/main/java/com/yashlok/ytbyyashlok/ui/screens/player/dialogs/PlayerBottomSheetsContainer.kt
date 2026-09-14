@@ -155,6 +155,7 @@ fun PlayerBottomSheetsContainer(
             expandedHeight = mediaSheetExpandedHeight,
             collapsedHeight = mediaSheetCollapsedHeight,
             onSheetProgressChange = onMediaSheetProgressChange,
+            videoId = video.id,
             onDismiss = { screenState.showCommentsSheet = false },
         )
     }

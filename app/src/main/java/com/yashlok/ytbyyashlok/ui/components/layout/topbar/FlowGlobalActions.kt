@@ -23,6 +23,7 @@ data class FlowGlobalActions(
     val unreadNotifications: StateFlow<Int>,
     val onOpenNotifications: () -> Unit,
     val onOpenSettings: () -> Unit,
+    val onOpenAccount: () -> Unit,
 )
 
 /**
@@ -40,14 +41,16 @@ fun ProvideFlowGlobalActions(
     unreadNotifications: StateFlow<Int>,
     onOpenNotifications: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenAccount: () -> Unit,
     content: @Composable () -> Unit,
 ) {
     val actions =
-        remember(unreadNotifications, onOpenNotifications, onOpenSettings) {
+        remember(unreadNotifications, onOpenNotifications, onOpenSettings, onOpenAccount) {
             FlowGlobalActions(
                 unreadNotifications = unreadNotifications,
                 onOpenNotifications = onOpenNotifications,
                 onOpenSettings = onOpenSettings,
+                onOpenAccount = onOpenAccount,
             )
         }
     CompositionLocalProvider(LocalFlowGlobalActions provides actions, content = content)

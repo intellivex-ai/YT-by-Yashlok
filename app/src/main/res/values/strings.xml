@@ -2766,4 +2766,42 @@
     <string name="remove_from_queue">Remove from queue</string>
     <string name="remove_from_queue_confirmation">Are you sure you want to remove this video from the queue?</string>
     <string name="reorder_queue_item">Reorder queue item</string>
+
+    <!-- Account / Login -->
+    <string name="account_sign_in">Sign in to YouTube</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_signed_in_as">Signed in as</string>
+    <string name="account_your_account">Your account</string>
+    <string name="account_avatar_cd">Account avatar</string>
+    <string name="login_title">Sign in with Google</string>
+    <string name="login_step1">1. Go to this URL on any device:</string>
+    <string name="login_step2">2. Enter this code:</string>
+    <string name="login_waiting">Waiting for you to sign in…</string>
+    <string name="login_code_expired">Code expired. Tap to try again.</string>
+    <string name="login_denied">Sign-in was denied.</string>
+    <string name="login_error">Couldn\'t start sign-in. Please check your connection.</string>
+    <string name="login_copy_code">Copy code</string>
+    <string name="login_code_copied">Code copied</string>
+    <string name="login_cancel">Cancel</string>
+    <string name="login_try_again">Try again</string>
+    <string name="login_success">Signed in successfully</string>
+    <string name="account_sync_title">Import your library</string>
+    <string name="account_sync_body">Import your YouTube liked videos, Watch Later, and playlists into the app.</string>
+    <string name="account_sync_liked">Liked videos</string>
+    <string name="account_sync_watch_later">Watch Later</string>
+    <string name="account_sync_playlists">Playlists</string>
+    <string name="account_sync_import">Import</string>
+    <string name="account_sync_importing">Importing…</string>
+    <string name="account_sync_done">Done</string>
+    <string name="account_sync_skip">Skip</string>
+    <string name="account_sync_button">Sync Account Data</string>
+    <string name="account_sync_subscriptions">Subscribed channels</string>
+    <string name="account_sync_notifications">Notifications</string>
+    <string name="comment_add_hint">Add a comment…</string>
+    <string name="comment_post">Post</string>
+    <string name="comment_sign_in_to_comment">Sign in to leave a comment</string>
+    <string name="comment_posted">Comment posted</string>
+    <string name="comment_post_failed">Failed to post comment</string>
+    <string name="error_members_only">This video is available only to channel members</string>
+    <string name="error_members_only_hint">Sign in with a Google account that has an active channel membership to watch this video.</string>
 </resources>

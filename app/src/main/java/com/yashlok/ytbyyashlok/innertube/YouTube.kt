@@ -73,12 +73,20 @@ import com.yashlok.ytbyyashlok.innertube.pages.SearchSummaryPage
 import com.yashlok.ytbyyashlok.innertube.pages.SearchVideosPage
 import com.yashlok.ytbyyashlok.innertube.pages.ShortsPage
 import com.yashlok.ytbyyashlok.innertube.pages.channelSortOptions
+import com.yashlok.ytbyyashlok.innertube.pages.SubscriptionFeedPage
+import com.yashlok.ytbyyashlok.innertube.pages.UserNotificationsPage
+import com.yashlok.ytbyyashlok.innertube.pages.UserPlaylistsPage
+import com.yashlok.ytbyyashlok.innertube.pages.UserSubscriptionsPage
 import com.yashlok.ytbyyashlok.innertube.pages.toChannelShortsPage
 import com.yashlok.ytbyyashlok.innertube.pages.toCommunityCommentsPage
 import com.yashlok.ytbyyashlok.innertube.pages.toCommunityPostsPage
 import com.yashlok.ytbyyashlok.innertube.pages.toSearchShorts
 import com.yashlok.ytbyyashlok.innertube.pages.toSearchVideosPage
 import com.yashlok.ytbyyashlok.innertube.pages.toShortsPage
+import com.yashlok.ytbyyashlok.innertube.pages.toSubscriptionFeedPage
+import com.yashlok.ytbyyashlok.innertube.pages.toUserNotificationsPage
+import com.yashlok.ytbyyashlok.innertube.pages.toUserPlaylistsPage
+import com.yashlok.ytbyyashlok.innertube.pages.toUserSubscriptionsPage
 import com.yashlok.ytbyyashlok.utils.avatarImageIdentityKey
 import io.ktor.client.call.body
 import io.ktor.client.statement.bodyAsText
@@ -131,6 +139,18 @@ object YouTube {
         set(value) {
             innerTube.cookie = value
         }
+
+    /** OAuth Bearer token from the TV device-code flow. Takes precedence over [cookie]. */
+    var accessToken: String?
+        get() = innerTube.accessToken
+        set(value) {
+            innerTube.accessToken = value
+        }
+
+    /** True when the user is signed in (either via OAuth token or legacy cookie). */
+    val isLoggedIn: Boolean
+        get() = innerTube.accessToken != null || innerTube.cookie != null
+
     var proxy: Proxy?
         get() = innerTube.proxy
         set(value) {
@@ -3299,4 +3319,149 @@ object YouTube {
     }
 
     private val VISITOR_DATA_REGEX = Regex("^Cg[t|s]")
+
+    // -------------------------------------------------------------------------
+    // Authenticated-only endpoints
+    // -------------------------------------------------------------------------
+
+    /**
+     * Fetches the authenticated subscription feed (recent videos from subscribed channels).
+     *
+     * Requires [isLoggedIn] to return personalised results. When called anonymously the response
+     * is the same as the generic home feed.
+     */
+    suspend fun subscriptionFeed(continuation: String? = null): Result<SubscriptionFeedPage> =
+        runCatching {
+            innerTube
+                .browse(
+                    client = WEB,
+                    browseId = if (continuation == null) "FEsubscriptions" else null,
+                    continuation = continuation,
+                    setLogin = true,
+                ).body<JsonObject>()
+                .toSubscriptionFeedPage()
+        }
+
+    suspend fun userSubscriptions(continuation: String? = null): Result<UserSubscriptionsPage> =
+        runCatching {
+            innerTube
+                .browse(
+                    client = WEB,
+                    browseId = if (continuation == null) "FEchannels" else null,
+                    continuation = continuation,
+                    setLogin = true,
+                ).body<JsonObject>()
+                .toUserSubscriptionsPage()
+        }
+
+    suspend fun likedVideos(continuation: String? = null): Result<SubscriptionFeedPage> =
+        runCatching {
+            innerTube
+                .browse(
+                    client = WEB,
+                    browseId = if (continuation == null) "LL" else null,
+                    continuation = continuation,
+                    setLogin = true,
+                ).body<JsonObject>()
+                .toSubscriptionFeedPage()
+        }
+
+    suspend fun watchLater(continuation: String? = null): Result<SubscriptionFeedPage> =
+        runCatching {
+            innerTube
+                .browse(
+                    client = WEB,
+                    browseId = if (continuation == null) "WL" else null,
+                    continuation = continuation,
+                    setLogin = true,
+                ).body<JsonObject>()
+                .toSubscriptionFeedPage()
+        }
+
+    suspend fun userPlaylists(continuation: String? = null): Result<UserPlaylistsPage> =
+        runCatching {
+            innerTube
+                .browse(
+                    client = WEB,
+                    browseId = if (continuation == null) "FEplaylist_aggregation" else null,
+                    continuation = continuation,
+                    setLogin = true,
+                ).body<JsonObject>()
+                .toUserPlaylistsPage()
+        }
+
+    suspend fun playlistVideos(playlistId: String, continuation: String? = null): Result<SubscriptionFeedPage> =
+        runCatching {
+            val browseId = if (continuation == null) (if (playlistId.startsWith("VL")) playlistId else "VL$playlistId") else null
+            innerTube
+                .browse(
+                    client = WEB,
+                    browseId = browseId,
+                    continuation = continuation,
+                    setLogin = true,
+                ).body<JsonObject>()
+                .toSubscriptionFeedPage()
+        }
+
+    suspend fun userNotifications(continuation: String? = null): Result<UserNotificationsPage> =
+        runCatching {
+            innerTube
+                .browse(
+                    client = WEB,
+                    browseId = if (continuation == null) "FEnotifications_inbox" else null,
+                    continuation = continuation,
+                    setLogin = true,
+                ).body<JsonObject>()
+                .toUserNotificationsPage()
+        }
+
+    /**
+     * Posts a top-level comment on a YouTube video.
+     *
+     * [videoId] is the 11-character YouTube video ID. [text] is the raw comment text.
+     *
+     * YouTube's comment/create_comment endpoint requires a [createCommentParams] blob that
+     * encodes the video ID in a base64 protobuf. We build it here to keep callers simple.
+     */
+    suspend fun createComment(
+        videoId: String,
+        text: String,
+    ): Result<Unit> =
+        runCatching {
+            val params = buildCreateCommentParams(videoId)
+            innerTube.createComment(
+                client = WEB,
+                createCommentParams = params,
+                commentText = text,
+            )
+        }
+
+    /**
+     * Builds the base64-encoded protobuf blob that YouTube expects in [createCommentParams].
+     *
+     * Format (field 1 = video ID string, field 2 = channel context empty string):
+     *   0x0a <len> <videoId bytes>
+     * Base64-URL-encoded, no padding.
+     */
+    fun buildCreateCommentParams(videoId: String): String {
+        val idBytes = videoId.toByteArray(Charsets.UTF_8)
+        val proto =
+            ByteArray(2 + idBytes.size).also { buf ->
+                buf[0] = 0x0a.toByte() // field 1, wire type 2
+                buf[1] = idBytes.size.toByte()
+                idBytes.copyInto(buf, 2)
+            }
+        return android.util.Base64.encodeToString(
+            proto,
+            android.util.Base64.URL_SAFE or android.util.Base64.NO_PADDING or android.util.Base64.NO_WRAP,
+        )
+    }
+
+    /** Clears all in-memory auth state. Call after [AccountPreferences.clearAll]. */
+    fun signOut() {
+        innerTube.accessToken = null
+        innerTube.cookie = null
+        innerTube.dataSyncId = null
+        innerTube.useLoginForBrowse = false
+    }
 }

@@ -50,6 +50,7 @@ import com.yashlok.ytbyyashlok.ui.screens.playlists.PlaylistsScreen
 import com.yashlok.ytbyyashlok.ui.screens.search.SearchScreen
 import com.yashlok.ytbyyashlok.ui.screens.settings.ImportDataScreen
 import com.yashlok.ytbyyashlok.ui.screens.settings.SettingsScreen
+import com.yashlok.ytbyyashlok.ui.screens.account.LoginScreen
 import com.yashlok.ytbyyashlok.ui.screens.shorts.ShortsScreen
 import com.yashlok.ytbyyashlok.ui.screens.subscriptions.SubscriptionsScreen
 import com.yashlok.ytbyyashlok.ui.theme.CustomThemePalettes
@@ -165,6 +166,29 @@ fun NavGraphBuilder.flowAppGraph(
             onNotificationClick = { videoId ->
                 navController.navigateToPlayer(videoId)
             },
+        )
+    }
+
+    // Account Login Screen (YouTube TV device-code OAuth)
+    composable("account_login") {
+        currentRoute.value = "account_login"
+        showBottomNav.value = false
+        LoginScreen(
+            onBackClick = { navController.popBackStack() },
+            onLoginSuccess = {
+                navController.navigate("account_sync") {
+                    popUpTo("account_login") { inclusive = true }
+                }
+            },
+        )
+    }
+
+    // Account Sync Screen (Importing YouTube library, subscriptions, etc.)
+    composable("account_sync") {
+        currentRoute.value = "account_sync"
+        showBottomNav.value = false
+        com.yashlok.ytbyyashlok.ui.screens.account.AccountSyncScreen(
+            onBackClick = { navController.popBackStack() },
         )
     }
 

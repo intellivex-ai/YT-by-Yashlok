@@ -91,12 +91,14 @@ object VideoErrorMapper {
                 )
             }
 
-            throwable is PaidContentException -> {
+            throwable is PaidContentException ||
+                (throwable?.message?.contains("members-only", ignoreCase = true) == true) ||
+                (throwable?.message?.contains("join this channel", ignoreCase = true) == true) -> {
                 VideoError(
-                    message = context.getString(R.string.error_paid_content),
-                    hint = context.getString(R.string.error_paid_content_hint),
+                    message = context.getString(R.string.error_members_only),
+                    hint = context.getString(R.string.error_members_only_hint),
                     isRetryable = false,
-                    isUserActionable = false,
+                    isUserActionable = true,
                 )
             }
 

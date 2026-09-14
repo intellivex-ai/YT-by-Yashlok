@@ -12,6 +12,10 @@ class NotificationRepository
     constructor(
         private val notificationDao: NotificationDao,
     ) {
+        constructor(context: android.content.Context) : this(
+            AppDatabase.getDatabase(context).notificationDao(),
+        )
+
         val allNotifications: Flow<List<NotificationEntity>> = notificationDao.getAllNotifications()
         val unreadCount: Flow<Int> = notificationDao.getUnreadCount()
 

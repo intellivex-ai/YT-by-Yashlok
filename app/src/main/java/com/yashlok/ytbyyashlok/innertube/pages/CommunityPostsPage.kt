@@ -358,22 +358,6 @@ private fun JsonElement?.findFirstBackstageImageUrl(): String? {
     return null
 }
 
-private fun JsonElement?.largestThumbnailUrl(): String? {
-    val thumbnails =
-        objectOrNull()?.get("thumbnails").arrayOrNull()
-            ?: arrayOrNull()
-            ?: return null
-    return thumbnails
-        .maxByOrNull { thumbnail ->
-            val objectValue = thumbnail.objectOrNull()
-            val width = (objectValue?.get("width") as? JsonPrimitive)?.intOrNull ?: 0
-            val height = (objectValue?.get("height") as? JsonPrimitive)?.intOrNull ?: 0
-            width.toLong() * height.toLong()
-        }?.objectOrNull()
-        ?.let { thumbnail ->
-            thumbnail["url"].stringOrNull() ?: thumbnail["uri"].stringOrNull()
-        }
-}
 
 private fun JsonObject.accessibilityLabel(): String? =
     this["accessibility"].objectOrNull()?.get("label").stringOrNull()

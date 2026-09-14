@@ -112,7 +112,7 @@ class AccountSyncManager @Inject constructor(
             val playlistsResult = YouTube.userPlaylists()
             playlistsResult.getOrNull()?.playlists?.forEach { pl ->
                 playlistRepository.createPlaylist(
-                    id = pl.id,
+                    playlistId = pl.id,
                     name = pl.title,
                     description = "Imported from YouTube",
                     isPrivate = false,

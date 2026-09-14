@@ -75,7 +75,7 @@ fun JsonObject.toUserPlaylistsPage(): UserPlaylistsPage {
                                 UserPlaylistSummary(
                                     id = id,
                                     title = title,
-                                    thumbnail = thumb,
+                                    thumbnailUrl = thumb,
                                     videoCount = count,
                                 ),
                             )

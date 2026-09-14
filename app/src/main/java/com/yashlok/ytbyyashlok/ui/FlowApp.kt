@@ -58,12 +58,15 @@ import com.yashlok.ytbyyashlok.ui.screens.notifications.NotificationViewModel
 import com.yashlok.ytbyyashlok.ui.screens.player.VideoPlayerViewModel
 import com.yashlok.ytbyyashlok.innertube.YouTube
 import com.yashlok.ytbyyashlok.ui.screens.account.AccountSheet
+import androidx.compose.runtime.rememberCoroutineScope
 import com.yashlok.ytbyyashlok.ui.theme.CustomThemePalettes
 import com.yashlok.ytbyyashlok.ui.theme.ThemeMode
 import com.yashlok.ytbyyashlok.ui.theme.ThemeVariant
 import com.yashlok.ytbyyashlok.ui.theme.isEffectivelyDark
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 @UnstableApi
 @Composable
@@ -91,6 +94,7 @@ fun FlowApp(
     val activity = context as? androidx.activity.ComponentActivity
     val navController = rememberNavController()
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
 
     val playerViewModel: VideoPlayerViewModel = hiltViewModel(activity!!)
     // Activity-scoped so the unread badge has exactly one collector for the whole shell.
@@ -637,10 +641,7 @@ fun FlowApp(
                                 onSignOut = {
                                     showAccountSheet = false
                                     YouTube.signOut()
-                                    kotlinx.coroutines.CoroutineScope(
-                                        kotlinx.coroutines.SupervisorJob() +
-                                            kotlinx.coroutines.Dispatchers.IO,
-                                    ).launch {
+                                    coroutineScope.launch(Dispatchers.IO) {
                                         accountPreferences.clearAll()
                                     }
                                 },

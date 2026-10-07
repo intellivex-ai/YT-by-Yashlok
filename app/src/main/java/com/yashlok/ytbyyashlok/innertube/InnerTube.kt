@@ -66,12 +66,6 @@ class InnerTube {
         }
     private var cookieMap = emptyMap<String, String>()
 
-    /**
-     * OAuth Bearer access token obtained from the YouTube TV device-code flow.
-     * When set, this takes precedence over the cookie/SAPISIDHASH auth path.
-     */
-    var accessToken: String? = null
-
     var proxy: Proxy? = null
         set(value) {
             if (field == value) return
@@ -246,22 +240,14 @@ class InnerTube {
             append("Referer", referer)
             visitorData?.let { append("X-Goog-Visitor-Id", it) }
             if (setLogin && client.loginSupported) {
-                val token = accessToken
-                val rawCookie = cookie
-                when {
-                    // OAuth Bearer path (TV device-code flow) — preferred
-                    token != null -> {
-                        append("Authorization", "Bearer $token")
-                    }
-                    // Legacy SAPISIDHASH path (cookie-based)
-                    rawCookie != null -> {
-                        append("cookie", rawCookie)
-                        if ("SAPISID" in cookieMap) {
-                            val currentTime = System.currentTimeMillis() / 1000
-                            val sapisidHash = sha1("$currentTime ${cookieMap["SAPISID"]} $origin")
-                            append("Authorization", "SAPISIDHASH ${currentTime}_$sapisidHash")
-                        }
-                    }
+                cookie?.let { cookie ->
+                    append("cookie", cookie)
+                    val signingCookie = listOf("SAPISID", "__Secure-3PAPISID", "__Secure-1PAPISID")
+                        .firstNotNullOfOrNull { name -> cookieMap[name] }
+                        ?: return@let
+                    val currentTime = System.currentTimeMillis() / 1000
+                    val sapisidHash = sha1("$currentTime $signingCookie $origin")
+                    append("Authorization", "SAPISIDHASH ${currentTime}_$sapisidHash")
                 }
             }
         }
@@ -706,51 +692,6 @@ class InnerTube {
             FeedbackBody(
                 context = client.toContext(locale, visitorData, dataSyncId),
                 feedbackTokens = tokens,
-            ),
-        )
-    }
-
-    /**
-     * Post a top-level comment on a YouTube video.
-     *
-     * [createCommentParams] is the base64-encoded protobuf blob that identifies the video.
-     * Build it with [YouTube.buildCreateCommentParams].
-     */
-    suspend fun createComment(
-        client: YouTubeClient,
-        createCommentParams: String,
-        commentText: String,
-    ) = httpClient.post("https://www.youtube.com/youtubei/v1/comment/create_comment") {
-        headers {
-            append("X-Goog-Api-Format-Version", "1")
-            append("X-YouTube-Client-Name", client.clientId)
-            append("X-YouTube-Client-Version", client.clientVersion)
-            append("X-Origin", YouTubeClient.ORIGIN_YOUTUBE)
-            append("Referer", YouTubeClient.REFERER_YOUTUBE)
-            visitorData?.let { append("X-Goog-Visitor-Id", it) }
-            val token = accessToken
-            val rawCookie = cookie
-            when {
-                token != null -> append("Authorization", "Bearer $token")
-                rawCookie != null -> {
-                    append("cookie", rawCookie)
-                    if ("SAPISID" in cookieMap) {
-                        val currentTime = System.currentTimeMillis() / 1000
-                        val sapisidHash =
-                            sha1("$currentTime ${cookieMap["SAPISID"]} ${YouTubeClient.ORIGIN_YOUTUBE}")
-                        append("Authorization", "SAPISIDHASH ${currentTime}_$sapisidHash")
-                    }
-                }
-            }
-        }
-        contentType(ContentType.Application.Json)
-        userAgent(client.userAgent)
-        parameter("prettyPrint", false)
-        setBody(
-            CreateCommentBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                createCommentParams = createCommentParams,
-                commentText = commentText,
             ),
         )
     }

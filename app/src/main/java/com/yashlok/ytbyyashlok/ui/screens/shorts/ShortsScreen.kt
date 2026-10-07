@@ -416,7 +416,6 @@ fun ShortsScreen(
                 expandedHeight = sheetExpandedHeight,
                 onSheetProgressChange = { progress -> sheetInsets.follow(sheetExpandedHeightPx * progress) },
                 dismissOnOutsideTap = true,
-                videoId = uiState.shorts.getOrNull(uiState.currentIndex)?.id,
                 onDismiss = { showCommentsSheet = false },
             )
         }

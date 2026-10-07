@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.core.view.WindowCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,7 +33,6 @@ import androidx.media3.common.util.UnstableApi
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.yashlok.ytbyyashlok.MainActivity
-import com.yashlok.ytbyyashlok.data.local.AccountPreferences
 import com.yashlok.ytbyyashlok.data.local.PlayerPreferences
 import com.yashlok.ytbyyashlok.data.model.Video
 import com.yashlok.ytbyyashlok.data.recommendation.FlowNeuroEngine
@@ -46,6 +46,7 @@ import com.yashlok.ytbyyashlok.player.SleepTimerManager
 import com.yashlok.ytbyyashlok.ui.components.DonationPromptHost
 import com.yashlok.ytbyyashlok.ui.components.FloatingBottomNavBar
 import com.yashlok.ytbyyashlok.ui.components.PlayerSheetValue
+import com.yashlok.ytbyyashlok.ui.components.liquidGlass
 import com.yashlok.ytbyyashlok.ui.components.layout.topbar.ProvideFlowGlobalActions
 import com.yashlok.ytbyyashlok.ui.components.musicplayer.MusicMiniPlayerBottomSpacer
 import com.yashlok.ytbyyashlok.ui.components.musicplayer.MusicMiniPlayerHeight
@@ -54,19 +55,17 @@ import com.yashlok.ytbyyashlok.ui.components.musicplayer.UnifiedMusicPlayerSheet
 import com.yashlok.ytbyyashlok.ui.components.musicplayer.rememberMusicPlayerSheetState
 import com.yashlok.ytbyyashlok.ui.components.rememberPlayerDraggableState
 import com.yashlok.ytbyyashlok.ui.screens.home.HomeViewModel
+import com.yashlok.ytbyyashlok.ui.screens.account.YouTubeAccountSheet
 import com.yashlok.ytbyyashlok.ui.screens.notifications.NotificationViewModel
 import com.yashlok.ytbyyashlok.ui.screens.player.VideoPlayerViewModel
-import com.yashlok.ytbyyashlok.innertube.YouTube
-import com.yashlok.ytbyyashlok.ui.screens.account.AccountSheet
-import androidx.compose.runtime.rememberCoroutineScope
 import com.yashlok.ytbyyashlok.ui.theme.CustomThemePalettes
 import com.yashlok.ytbyyashlok.ui.theme.ThemeMode
 import com.yashlok.ytbyyashlok.ui.theme.ThemeVariant
 import com.yashlok.ytbyyashlok.ui.theme.isEffectivelyDark
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 
 @UnstableApi
 @Composable
@@ -94,7 +93,7 @@ fun FlowApp(
     val activity = context as? androidx.activity.ComponentActivity
     val navController = rememberNavController()
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
-    val coroutineScope = rememberCoroutineScope()
+    var showYouTubeAccountSheet by remember { mutableStateOf(false) }
 
     val playerViewModel: VideoPlayerViewModel = hiltViewModel(activity!!)
     // Activity-scoped so the unread badge has exactly one collector for the whole shell.
@@ -107,10 +106,6 @@ fun FlowApp(
     )
 
     val preferences = remember { PlayerPreferences(context) }
-    val accountPreferences = remember { AccountPreferences(context) }
-    val accountAvatarUrl by accountPreferences.accountAvatarUrl.collectAsStateWithLifecycle(null)
-    var showAccountSheet by remember { mutableStateOf(false) }
-
     val isHomeNavigationEnabled by preferences.homeNavigationEnabled.collectAsState(initial = true)
     val isShortsNavigationEnabled by preferences.effectiveShortsNavigationEnabled.collectAsState(initial = true)
     val isMusicNavigationEnabled by preferences.musicNavigationEnabled.collectAsState(initial = true)
@@ -124,6 +119,8 @@ fun FlowApp(
     val defaultNavTabIndex by preferences.defaultNavTabIndex.collectAsState(initial = 0)
     val subscriptionRefreshOnStartup by preferences.subscriptionRefreshOnStartup.collectAsState(initial = false)
     val bottomNavHideOnScroll by preferences.bottomNavHideOnScroll.collectAsState(initial = true)
+    val liquidGlassEnabled by preferences.liquidGlassEnabled.collectAsState(initial = false)
+    val liquidGlassState = remember { HazeState() }
     val sleepTimerCloseAppOnExpiry by preferences.sleepTimerCloseAppOnExpiry.collectAsState(
         initial = SleepTimerManager.preferredCloseAppOnExpiry,
     )
@@ -541,6 +538,7 @@ fun FlowApp(
                 Box(
                     modifier =
                         Modifier
+                            .hazeSource(liquidGlassState)
                             .padding(if (isInPipMode) PaddingValues(0.dp) else contentPadding)
                             .padding(bottom = bottomNavContentPadding)
                             .padding(bottom = musicMiniPlayerContentPadding.coerceAtLeast(0.dp))
@@ -554,9 +552,9 @@ fun FlowApp(
 
                         ProvideFlowGlobalActions(
                             unreadNotifications = notificationViewModel.unreadCount,
+                            onOpenAccount = { showYouTubeAccountSheet = true },
                             onOpenNotifications = { navController.navigate("notifications") },
                             onOpenSettings = { navController.navigate("settings") },
-                            onOpenAccount = { showAccountSheet = true },
                         ) {
                             NavHost(
                                 navController = navController,
@@ -625,29 +623,6 @@ fun FlowApp(
                                 )
                             }
                         }
-
-                        // Account bottom sheet — shown when user taps their avatar
-                        if (showAccountSheet) {
-                            AccountSheet(
-                                accountPreferences = accountPreferences,
-                                onSignIn = {
-                                    showAccountSheet = false
-                                    navController.navigate("account_login")
-                                },
-                                onOpenSync = {
-                                    showAccountSheet = false
-                                    navController.navigate("account_sync")
-                                },
-                                onSignOut = {
-                                    showAccountSheet = false
-                                    YouTube.signOut()
-                                    coroutineScope.launch(Dispatchers.IO) {
-                                        accountPreferences.clearAll()
-                                    }
-                                },
-                                onDismiss = { showAccountSheet = false },
-                            )
-                        }
                     }
                 }
             }
@@ -693,6 +668,12 @@ fun FlowApp(
                             }
                         }
                     },
+                    containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                    modifier = Modifier.liquidGlass(
+                        state = liquidGlassState,
+                        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                        enabled = liquidGlassEnabled,
+                    ),
                 )
             }
         }
@@ -784,6 +765,10 @@ fun FlowApp(
             enabled = needsOnboarding == false && !isInPipMode && !playerVisible,
             onNavigateToDonations = { navController.navigate("donations") },
         )
+
+        if (showYouTubeAccountSheet) {
+            YouTubeAccountSheet(onDismiss = { showYouTubeAccountSheet = false })
+        }
     }
 }
 

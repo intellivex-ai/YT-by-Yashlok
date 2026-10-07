@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -24,16 +24,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.AsyncImage
 import com.yashlok.ytbyyashlok.R
 
 /**
@@ -46,14 +42,13 @@ import com.yashlok.ytbyyashlok.R
 internal fun FlowGlobalActionsRow() {
     val actions = LocalFlowGlobalActions.current ?: return
     val unreadCount by actions.unreadNotifications.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val accountPreferences = remember(context) { com.yashlok.ytbyyashlok.data.local.AccountPreferences(context) }
-    val accountAvatarUrl by accountPreferences.accountAvatarUrl.collectAsStateWithLifecycle(null)
 
-    FlowAccountAction(
-        avatarUrl = accountAvatarUrl,
-        onClick = actions.onOpenAccount,
-    )
+    IconButton(onClick = actions.onOpenAccount) {
+        Icon(
+            imageVector = Icons.Outlined.AccountCircle,
+            contentDescription = stringResource(R.string.youtube_account_title),
+        )
+    }
     FlowNotificationsAction(
         unreadCount = unreadCount,
         onClick = actions.onOpenNotifications,
@@ -63,31 +58,6 @@ internal fun FlowGlobalActionsRow() {
             imageVector = Icons.Outlined.Settings,
             contentDescription = stringResource(R.string.settings),
         )
-    }
-}
-
-@Composable
-private fun FlowAccountAction(
-    avatarUrl: String?,
-    onClick: () -> Unit,
-) {
-    IconButton(onClick = onClick) {
-        if (avatarUrl != null) {
-            AsyncImage(
-                model = avatarUrl,
-                contentDescription = stringResource(R.string.account_avatar_cd),
-                modifier =
-                    Modifier
-                        .size(28.dp)
-                        .clip(CircleShape),
-                contentScale = ContentScale.Crop,
-            )
-        } else {
-            Icon(
-                imageVector = Icons.Outlined.AccountCircle,
-                contentDescription = stringResource(R.string.account_sign_in),
-            )
-        }
     }
 }
 

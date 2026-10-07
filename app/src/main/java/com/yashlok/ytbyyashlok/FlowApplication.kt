@@ -7,8 +7,7 @@ import android.util.Log
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
-import com.yashlok.ytbyyashlok.data.auth.YouTubeOAuthManager
-import com.yashlok.ytbyyashlok.data.local.AccountPreferences
+import com.yashlok.ytbyyashlok.data.auth.YouTubeSessionManager
 import com.yashlok.ytbyyashlok.data.local.PlayerPreferences
 import com.yashlok.ytbyyashlok.data.local.SubscriptionRepository
 import com.yashlok.ytbyyashlok.data.repository.NewPipeDownloader
@@ -60,6 +59,9 @@ class FlowApplication :
     @Inject
     lateinit var channelReelIndex: com.yashlok.ytbyyashlok.data.shorts.ChannelReelIndex
 
+    @Inject
+    lateinit var youTubeSessionManager: YouTubeSessionManager
+
     override fun newImageLoader(context: PlatformContext): ImageLoader = imageLoader
 
     companion object {
@@ -83,7 +85,6 @@ class FlowApplication :
         DiscordPresenceRuntime.initialize(this, okHttpClient)
 
         val playerPreferences = PlayerPreferences(this)
-        val accountPreferences = AccountPreferences(this)
 
         // Injects modern TLS/SSL certificates so OkHttp and Ktor don't crash
         if (android.os.Build.VERSION.SDK_INT <= android.os.Build.VERSION_CODES.N_MR1) {
@@ -150,41 +151,8 @@ class FlowApplication :
 
         Log.d(TAG, "Workers scheduled successfully")
 
-        // Restore the persisted OAuth token (or refresh it if it's close to expiry)
-        // before any network call is made so authenticated API calls work on first use.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                val refreshToken = accountPreferences.refreshToken.first() ?: return@launch
-                val expiresAt = accountPreferences.tokenExpiresAt.first()
-                val fiveMinutesMs = 5 * 60 * 1_000L
-                val nowMs = System.currentTimeMillis()
-
-                val accessToken =
-                    if (expiresAt - nowMs < fiveMinutesMs) {
-                        // Proactively refresh before the token expires
-                        YouTubeOAuthManager
-                            .refreshToken(refreshToken)
-                            .onSuccess { token ->
-                                accountPreferences.updateAccessToken(
-                                    accessToken = token.accessToken,
-                                    expiresAt = nowMs + token.expiresIn * 1_000L,
-                                )
-                            }.getOrNull()
-                            ?.accessToken
-                            ?: accountPreferences.accessToken.first()
-                    } else {
-                        accountPreferences.accessToken.first()
-                    }
-
-                if (accessToken != null) {
-                    YouTube.accessToken = accessToken
-                    YouTube.dataSyncId = accountPreferences.dataSyncId.first()
-                    YouTube.useLoginForBrowse = true
-                    Log.d(TAG, "YouTube OAuth token restored from DataStore")
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Auth restore failed: ${e.message}")
-            }
+            youTubeSessionManager.restore()
         }
 
         // Fetch and cache visitor data for the lifetime of the install.

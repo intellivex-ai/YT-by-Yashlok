@@ -21,9 +21,9 @@ import kotlinx.coroutines.flow.StateFlow
 @Immutable
 data class FlowGlobalActions(
     val unreadNotifications: StateFlow<Int>,
+    val onOpenAccount: () -> Unit,
     val onOpenNotifications: () -> Unit,
     val onOpenSettings: () -> Unit,
-    val onOpenAccount: () -> Unit,
 )
 
 /**
@@ -39,18 +39,18 @@ val LocalFlowGlobalActions = staticCompositionLocalOf<FlowGlobalActions?> { null
 @Composable
 fun ProvideFlowGlobalActions(
     unreadNotifications: StateFlow<Int>,
+    onOpenAccount: () -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenAccount: () -> Unit,
     content: @Composable () -> Unit,
 ) {
     val actions =
-        remember(unreadNotifications, onOpenNotifications, onOpenSettings, onOpenAccount) {
+        remember(unreadNotifications, onOpenAccount, onOpenNotifications, onOpenSettings) {
             FlowGlobalActions(
                 unreadNotifications = unreadNotifications,
+                onOpenAccount = onOpenAccount,
                 onOpenNotifications = onOpenNotifications,
                 onOpenSettings = onOpenSettings,
-                onOpenAccount = onOpenAccount,
             )
         }
     CompositionLocalProvider(LocalFlowGlobalActions provides actions, content = content)

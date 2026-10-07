@@ -101,6 +101,7 @@ fun ContentSettingsScreen(onBackClick: () -> Unit) {
     )
     var showWatchedThresholdDialog by remember { mutableStateOf(false) }
     val bottomNavHideOnScroll by preferences.bottomNavHideOnScroll.collectAsState(initial = true)
+    val liquidGlassEnabled by preferences.liquidGlassEnabled.collectAsState(initial = false)
     val shareWithoutText by preferences.shareWithoutText.collectAsState(initial = false)
     val disableShortsPlayer by preferences.disableShortsPlayer.collectAsState(initial = false)
     val showShortsPlayerPrompt by preferences.showShortsPlayerPrompt.collectAsState(initial = true)
@@ -716,6 +717,18 @@ fun ContentSettingsScreen(onBackClick: () -> Unit) {
                         onCheckedChange = { enabled ->
                             coroutineScope.launch {
                                 preferences.setBottomNavHideOnScroll(enabled)
+                            }
+                        },
+                    )
+                    HorizontalDivider(Modifier.padding(start = 56.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                    SettingsSwitchItem(
+                        icon = Icons.Outlined.ViewAgenda,
+                        title = stringResource(R.string.content_settings_liquid_glass_title),
+                        subtitle = stringResource(R.string.content_settings_liquid_glass_subtitle),
+                        checked = liquidGlassEnabled,
+                        onCheckedChange = { enabled ->
+                            coroutineScope.launch {
+                                preferences.setLiquidGlassEnabled(enabled)
                             }
                         },
                     )

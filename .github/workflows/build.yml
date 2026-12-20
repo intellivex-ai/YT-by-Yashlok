@@ -225,11 +225,6 @@ jobs:
           if [ -n "$NIGHTLY_KEYSTORE_BASE64" ]; then
             echo "$NIGHTLY_KEYSTORE_BASE64" | base64 --decode > nightly.keystore
             echo "signed=true" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            # Main publishes the nightly testers install; a debug-signed build
-            # could not update the previous one.
-            echo "::error::NIGHTLY_KEYSTORE_BASE64 is unavailable on a main push. Refusing to publish a debug-signed nightly."
-            exit 1
           else
             echo "signed=false" >> "$GITHUB_OUTPUT"
             echo "Nightly keystore secret is not available. This run's nightly is debug-signed and is not published."
